@@ -185,7 +185,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const EASE = 'power3.out';
   const DURATION = 0.7;
-  const TRIGGER_START = 'top 55%';
+
+  function getTriggerStart(selector) {
+    return () => {
+      const el = document.querySelector(selector);
+      if (!el) return 'top 55%';
+      return el.offsetHeight / window.innerHeight >= 0.6 ? 'top 55%' : 'center 96%';
+    };
+  }
 
   const segmenter =
     typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function'
@@ -348,9 +355,9 @@ document.addEventListener('DOMContentLoaded', () => {
     caret: coverCaret,
   });
 
-  // Subtle silk parallax on scroll (<= 40px amplitude on outer wrapper)
+  // Subtle silk parallax on scroll (proportional to element height)
   gsap.to('.cover-silk-wrap--top', {
-    y: -30,
+    yPercent: -6,
     ease: 'none',
     scrollTrigger: {
       trigger: '.section-cover',
@@ -361,7 +368,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   gsap.to('.cover-silk-wrap--bottom', {
-    y: 30,
+    yPercent: 6,
     ease: 'none',
     scrollTrigger: {
       trigger: '.section-cover',
@@ -383,7 +390,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const inviteTl = gsap.timeline({
     scrollTrigger: {
       trigger: '.section-invite',
-      start: TRIGGER_START,
+      start: getTriggerStart('.section-invite'),
       once: true,
     },
     onComplete: () => {
@@ -451,7 +458,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const scheduleTl = gsap.timeline({
     scrollTrigger: {
       trigger: '.section-schedule',
-      start: TRIGGER_START,
+      start: getTriggerStart('.section-schedule'),
       once: true,
     },
     onComplete: () => {
@@ -463,12 +470,6 @@ document.addEventListener('DOMContentLoaded', () => {
     '.js-schedule-art',
     { opacity: 0, y: 24, duration: DURATION, ease: EASE },
     0
-  );
-
-  scheduleTl.from(
-    '.js-mobile-cal',
-    { opacity: 0, y: 24, duration: DURATION, ease: EASE },
-    0.08
   );
 
   if (ringPath) {
@@ -513,7 +514,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const rsvpTl = gsap.timeline({
     scrollTrigger: {
       trigger: '.section-rsvp',
-      start: TRIGGER_START,
+      start: getTriggerStart('.section-rsvp'),
       once: true,
     },
     onComplete: () => {
@@ -574,7 +575,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const galleryTl = gsap.timeline({
     scrollTrigger: {
       trigger: '.section-gallery',
-      start: TRIGGER_START,
+      start: getTriggerStart('.section-gallery'),
       once: true,
     },
     onComplete: () => {
