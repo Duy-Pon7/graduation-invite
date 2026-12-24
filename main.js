@@ -1,4 +1,4 @@
-const FORM_ENDPOINT = '[TODO: DÁN_URL_APPS_SCRIPT_EXEC_VÀO_ĐÂY]';
+const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwBh7LuwcTsibIQbIoo-1OYhcdzFeoR8COPFuiNkTeBgOI98FDfMWcdipnNgDS9shEcvw/exec';
 const RSVP_STORAGE_KEY = 'khanhvan_rsvp_v1';
 
 function initRsvpForm() {
