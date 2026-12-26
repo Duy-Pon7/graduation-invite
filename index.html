@@ -12,53 +12,74 @@
   <title>Graduation Invitation — Nguyen Tran Khanh Van</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Courier+Prime:wght@400&family=Dancing+Script:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=3">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Courier+Prime:wght@400&family=Dancing+Script:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Over+The+Rainbow&family=Playfair+Display:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css?v=5">
 </head>
 <body>
   <main>
     <!-- Section 1: Cover -->
     <section id="cover" class="section section-cover">
-      <div class="stage cover-stage">
-        <div class="cover-bg-wrap">
-          <img
-            class="cover-bg"
-            src="./assets/page_1/Graduation%20Invitation.pptx%20(2).webp"
-            alt="Nguyen Tran Khanh Van graduation portrait"
-            fetchpriority="high"
-          >
-          <div class="cover-scrim" aria-hidden="true"></div>
-        </div>
+      <div class="cover-bg-wrap">
+        <img
+          class="cover-bg"
+          src="./assets/page_1/Graduation%20Invitation.pptx%20(2).webp"
+          alt="Nguyen Tran Khanh Van graduation portrait"
+          fetchpriority="high"
+        >
+        <div class="cover-scrim" aria-hidden="true"></div>
+      </div>
 
-        <div class="cover-silk-wrap cover-silk-wrap--top" aria-hidden="true">
-          <img
-            class="cover-silk cover-silk--top"
-            src="./assets/page_1/Graduation%20Invitation.pptx%20(1).webp"
-            alt=""
-          >
-        </div>
-        <div class="cover-silk-wrap cover-silk-wrap--bottom" aria-hidden="true">
-          <img
-            class="cover-silk cover-silk--bottom"
-            src="./assets/page_1/Graduation%20Invitation.pptx.webp"
-            alt=""
-          >
-        </div>
+      <div class="cover-silk-wrap cover-silk-wrap--top" aria-hidden="true">
+        <img
+          class="cover-silk cover-silk--top"
+          src="./assets/page_1/Graduation%20Invitation.pptx%20(1).webp"
+          alt=""
+        >
+      </div>
+      <div class="cover-silk-wrap cover-silk-wrap--bottom" aria-hidden="true">
+        <img
+          class="cover-silk cover-silk--bottom"
+          src="./assets/page_1/Graduation%20Invitation.pptx.webp"
+          alt=""
+        >
+      </div>
 
-        <div class="cover-content">
-          <p class="cover-meta js-type">HCMUTE - 9/1/2027</p>
-          <div class="cover-hero">
-            <p class="cover-eyebrow js-type">Graduation Invitation from</p>
-            <h1 class="cover-title js-type">Nguyen Tran Khanh Van</h1>
-            <p class="cover-signoff js-type">- With love -</p>
-          </div>
+      <div class="cover-content">
+        <p class="cover-meta js-type">HCMUTE - 9/1/2027</p>
+        <div class="cover-hero">
+          <p class="cover-eyebrow js-type">Graduation Invitation from</p>
+          <h1 class="cover-title js-type">Nguyen Tran Khanh Van</h1>
+          <p class="cover-signoff js-type">- With love -</p>
         </div>
+      </div>
+
+      <!-- Mobile Canva Stage (Page 1) -->
+      <div class="m-stage cover-mobile-stage">
+        <img class="m-silk js-m-cover-silk" src="./assets/mobile/silk.webp" alt="" aria-hidden="true">
+        <img class="m-cover-line m-cover-line--left js-m-cover-deco" src="./assets/mobile/cover-line-left.svg" alt="" aria-hidden="true">
+        <img class="m-cover-line m-cover-line--right js-m-cover-deco" src="./assets/mobile/cover-line-right.svg" alt="" aria-hidden="true">
+        <p class="m-cover-meta js-m-cover-type">HCMUTE - 9.1.2027</p>
+        <p class="m-cover-title js-m-cover-type" aria-hidden="true">Nguyen Tran Khanh Van</p>
+        <p class="m-cover-sub js-m-cover-type">Officially Graduated</p>
+        <div class="m-cover-schedule">
+          <p class="js-m-cover-type">SATURDAY</p>
+          <p class="js-m-cover-type">JAN 9, 2027</p>
+          <p class="js-m-cover-type">10:30 – 13H00</p>
+        </div>
+        <div class="m-cover-person js-m-cover-person">
+          <img src="./assets/mobile/cover-person.webp" alt="Nguyen Tran Khanh Van graduation portrait" fetchpriority="high">
+        </div>
+        <p class="m-cover-quote js-m-cover-type">She kept<br>going and<br>she won</p>
       </div>
     </section>
 
     <!-- Section 2: Lời mời -->
     <section id="invitation" class="section section-invite">
       <div class="stage invite-stage">
+        <img class="m-silk m-silk--flip-y js-m-invite-silk" src="./assets/mobile/silk.webp" alt="" aria-hidden="true">
+        <img class="m-invite-rose js-m-invite-deco" src="./assets/mobile/invite-rose.svg" alt="" aria-hidden="true">
+        <img class="m-invite-leaves js-m-invite-deco" src="./assets/mobile/leaves.svg" alt="" aria-hidden="true">
+
         <img
           class="invite-paper-art js-invite-art"
           src="./assets/page_2/Graduation%20Invitation.pptx%20(1).webp?v=2"
@@ -94,6 +115,28 @@
     <!-- Section 3: Thời gian & Địa điểm -->
     <section id="schedule" class="section section-schedule">
       <div class="stage schedule-stage">
+        <img class="m-silk js-m-schedule-silk" src="./assets/mobile/silk.webp" alt="" aria-hidden="true">
+        <img class="m-schedule-leaves js-m-schedule-deco" src="./assets/mobile/leaves.svg" alt="" aria-hidden="true">
+        <div class="m-schedule-cal-bg js-m-schedule-cal" aria-hidden="true">
+          <img class="m-cal-sheet" src="./assets/mobile/schedule-cal-sheet.svg" alt="">
+          <svg class="m-cal-lines" viewBox="0 0 2137 3028" fill="none">
+            <line x1="-198" y1="1331" x2="1744" y2="808" stroke="#C5C1BE" stroke-width="4" />
+            <line x1="-171" y1="2326" x2="2005" y2="1741" stroke="#C5C1BE" stroke-width="4" />
+            <line x1="-220" y1="760" x2="430" y2="2940" stroke="#C5C1BE" stroke-width="4" />
+            <line x1="790" y1="590" x2="1445" y2="2780" stroke="#C5C1BE" stroke-width="4" />
+          </svg>
+          <span class="m-cal-num m-cal-num--9">9</span>
+          <span class="m-cal-num m-cal-num--10">10</span>
+          <img class="m-cal-arrow m-cal-arrow--tl" src="./assets/mobile/schedule-arrow-curve.svg" alt="">
+          <img class="m-cal-arrow m-cal-arrow--curly" src="./assets/mobile/schedule-arrow-curly.svg" alt="">
+          <img class="m-cal-arrow m-cal-arrow--mid" src="./assets/mobile/schedule-arrow-small.webp" alt="">
+          <img class="m-cal-arrow m-cal-arrow--bl" src="./assets/mobile/schedule-arrow-curve.svg" alt="">
+        </div>
+        <p class="m-schedule-note js-m-schedule-note">Mình có cái<br>hẹn nè nheeeeeee!!!</p>
+        <div class="m-schedule-person js-m-schedule-person">
+          <img src="./assets/mobile/schedule-person.webp" alt="Khánh Vân trong lễ phục tốt nghiệp">
+        </div>
+
         <img
           class="schedule-calendar-art js-schedule-art"
           src="./assets/page_3/Graduation%20Invitation.pptx%20(1).webp?v=2"
@@ -133,91 +176,94 @@
 
     <!-- Section 6: Form xác nhận tham dự RSVP -->
     <section id="rsvp" class="section section-rsvp">
-      <div class="stage rsvp-stage">
-        <img
-          class="rsvp-silk js-rsvp-silk"
-          src="./assets/page_6/Graduation%20Invitation.pptx.webp?v=2"
-          alt=""
-          aria-hidden="true"
-        >
+      <img class="m-silk m-silk--flip-y js-m-rsvp-silk" src="./assets/mobile/silk.webp" alt="" aria-hidden="true">
+      <img
+        class="rsvp-silk js-rsvp-silk"
+        src="./assets/page_6/Graduation%20Invitation.pptx.webp?v=2"
+        alt=""
+        aria-hidden="true"
+      >
 
-        <div class="rsvp-layout">
-          <div class="rsvp-card js-rsvp-card">
-            <h2 class="rsvp-title js-type">It's your turn!</h2>
+      <div class="rsvp-layout">
+        <div class="rsvp-card js-rsvp-card">
+          <h2 class="rsvp-title js-type">It's your turn!</h2>
 
-            <form id="rsvp-form" class="rsvp-form" novalidate>
+          <form id="rsvp-form" class="rsvp-form" novalidate>
+            <input
+              type="text"
+              name="website"
+              class="hp-field"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+            >
+
+            <div class="rsvp-field js-rsvp-field">
+              <label for="rsvp-name">Your name</label>
               <input
+                id="rsvp-name"
+                name="name"
                 type="text"
-                name="website"
-                class="hp-field"
-                tabindex="-1"
-                autocomplete="off"
-                aria-hidden="true"
+                required
+                autocomplete="name"
               >
-
-              <div class="rsvp-field js-rsvp-field">
-                <label for="rsvp-name">Your name</label>
-                <input
-                  id="rsvp-name"
-                  name="name"
-                  type="text"
-                  required
-                  autocomplete="name"
-                >
-              </div>
-
-              <div class="rsvp-field js-rsvp-field">
-                <fieldset class="rsvp-fieldset">
-                  <legend>Are you coming?</legend>
-                  <label class="rsvp-radio-card">
-                    <input type="radio" name="attending" value="Absolutely <3" required>
-                    <span>Absolutely &lt;3</span>
-                  </label>
-                  <label class="rsvp-radio-card">
-                    <input type="radio" name="attending" value="Can't make it this time =((" required>
-                    <span>Can't make it this time =((</span>
-                  </label>
-                </fieldset>
-              </div>
-
-              <div class="rsvp-field js-rsvp-field">
-                <label for="rsvp-message">Say something to Khanh Van?</label>
-                <textarea id="rsvp-message" name="message" rows="2"></textarea>
-              </div>
-
-              <p id="rsvp-error" class="rsvp-error" role="alert" aria-live="polite" hidden></p>
-
-              <div class="rsvp-actions js-rsvp-field">
-                <button id="rsvp-submit" type="submit" class="rsvp-submit">Thanks, fen!</button>
-              </div>
-            </form>
-
-            <div id="rsvp-confirmed" class="rsvp-confirmed" hidden>
-              <p class="rsvp-confirmed-title">Đã ghi nhận phản hồi của bạn!</p>
-              <p class="rsvp-confirmed-meta">
-                Tên: <strong id="rsvp-confirmed-name"></strong>
-              </p>
-              <p class="rsvp-confirmed-choice" id="rsvp-confirmed-choice"></p>
-              <p class="rsvp-confirmed-message" id="rsvp-confirmed-message" hidden></p>
-              <button type="button" id="rsvp-edit-btn" class="rsvp-edit-btn">Gửi phản hồi khác</button>
             </div>
+
+            <div class="rsvp-field js-rsvp-field">
+              <fieldset class="rsvp-fieldset">
+                <legend>Are you coming?</legend>
+                <div class="rsvp-mobile-watcher js-m-rsvp-watcher" aria-hidden="true">
+                  <span class="rsvp-mobile-watch-text">I’m watching u...</span>
+                  <img src="./assets/page_6/Graduation%20Invitation.pptx%20(2).webp" alt="">
+                </div>
+                <label class="rsvp-radio-card">
+                  <input type="radio" name="attending" value="Absolutely <3" required>
+                  <span>Absolutely &lt;3</span>
+                </label>
+                <label class="rsvp-radio-card">
+                  <input type="radio" name="attending" value="Can't make it this time =((" required>
+                  <span>Can't make it this time =((</span>
+                </label>
+              </fieldset>
+            </div>
+
+            <div class="rsvp-field js-rsvp-field">
+              <label for="rsvp-message">Say something to Khanh Van?</label>
+              <textarea id="rsvp-message" name="message" rows="2"></textarea>
+            </div>
+
+            <p id="rsvp-error" class="rsvp-error" role="alert" aria-live="polite" hidden></p>
+
+            <div class="rsvp-actions js-rsvp-field">
+              <button id="rsvp-submit" type="submit" class="rsvp-submit">Thanks, fen!</button>
+            </div>
+          </form>
+
+          <div id="rsvp-confirmed" class="rsvp-confirmed" hidden>
+            <p class="rsvp-confirmed-title">Đã ghi nhận phản hồi của bạn!</p>
+            <p class="rsvp-confirmed-meta">
+              Tên: <strong id="rsvp-confirmed-name"></strong>
+            </p>
+            <p class="rsvp-confirmed-choice" id="rsvp-confirmed-choice"></p>
+            <p class="rsvp-confirmed-message" id="rsvp-confirmed-message" hidden></p>
+            <button type="button" id="rsvp-edit-btn" class="rsvp-edit-btn">Gửi phản hồi khác</button>
           </div>
+        </div>
 
-          <div class="rsvp-watcher">
-            <svg class="rsvp-arc-svg" viewBox="0 0 360 110" role="img" aria-label="I'm watching u...">
-              <defs>
-                <path id="watchArc" d="M 28 96 Q 180 12, 332 96" />
-              </defs>
-              <text class="rsvp-arc-text">
-                <textPath id="rsvp-arc-textpath" href="#watchArc" startOffset="50%" text-anchor="middle">I'm watching u...</textPath>
-              </text>
-            </svg>
-            <div class="rsvp-face js-rsvp-face">
-              <img
-                src="./assets/page_6/Graduation%20Invitation.pptx%20(2).webp"
-                alt="Khánh Vân đang nhìn bạn"
-              >
-            </div>
+        <div class="rsvp-watcher">
+          <svg class="rsvp-arc-svg" viewBox="0 0 360 110" role="img" aria-label="I'm watching u...">
+            <defs>
+              <path id="watchArc" d="M 28 96 Q 180 12, 332 96" />
+            </defs>
+            <text class="rsvp-arc-text">
+              <textPath id="rsvp-arc-textpath" href="#watchArc" startOffset="50%" text-anchor="middle">I'm watching u...</textPath>
+            </text>
+          </svg>
+          <div class="rsvp-face js-rsvp-face">
+            <img
+              src="./assets/page_6/Graduation%20Invitation.pptx%20(2).webp"
+              alt="Khánh Vân đang nhìn bạn"
+            >
           </div>
         </div>
       </div>
@@ -226,6 +272,11 @@
     <!-- Section 7: Gallery ảnh Polaroid & Trang kết -->
     <section id="gallery" class="section section-gallery">
       <div class="stage gallery-stage">
+        <img class="m-silk js-m-gallery-silk" src="./assets/mobile/silk.webp" alt="" aria-hidden="true">
+        <div class="m-gallery-postmark js-m-gallery-postmark" aria-hidden="true">
+          <img src="./assets/mobile/gallery-postmark.webp" alt="">
+        </div>
+
         <div class="gallery-dots gallery-dots--top" aria-hidden="true">
           <span class="gallery-dot js-gallery-dot"></span>
           <span class="gallery-dot js-gallery-dot"></span>
@@ -296,6 +347,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
-  <script src="./main.js?v=3" defer></script>
+  <script src="./main.js?v=5" defer></script>
 </body>
 </html>

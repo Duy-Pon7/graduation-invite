@@ -185,14 +185,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const EASE = 'power3.out';
   const DURATION = 0.7;
-
-  function getTriggerStart(selector) {
-    return () => {
-      const el = document.querySelector(selector);
-      if (!el) return 'top 55%';
-      return el.offsetHeight / window.innerHeight >= 0.6 ? 'top 55%' : 'center 96%';
-    };
-  }
+  const TRIGGER_START = 'top 55%';
 
   const segmenter =
     typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function'
@@ -211,21 +204,34 @@ document.addEventListener('DOMContentLoaded', () => {
       return [];
     }
 
-    const rawText = element.textContent;
-    const graphemes = splitGraphemes(rawText);
+    if (element.dataset.typeReady === '1') {
+      const existing = Array.from(element.querySelectorAll('.type-char'));
+      gsap.set(existing, { opacity: 0 });
+      return existing;
+    }
+
     const fragment = document.createDocumentFragment();
     const chars = [];
+    const nodes = Array.from(element.childNodes);
 
-    for (const ch of graphemes) {
-      const span = document.createElement('span');
-      span.className = 'type-char';
-      span.textContent = ch;
-      fragment.appendChild(span);
-      chars.push(span);
+    for (const node of nodes) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const graphemes = splitGraphemes(node.textContent);
+        for (const ch of graphemes) {
+          const span = document.createElement('span');
+          span.className = 'type-char';
+          span.textContent = ch;
+          fragment.appendChild(span);
+          chars.push(span);
+        }
+      } else if (node.nodeType === Node.ELEMENT_NODE && node.tagName === 'BR') {
+        fragment.appendChild(document.createElement('br'));
+      }
     }
 
     element.textContent = '';
     element.appendChild(fragment);
+    element.dataset.typeReady = '1';
     gsap.set(chars, { opacity: 0 });
     return chars;
   }
@@ -233,6 +239,12 @@ document.addEventListener('DOMContentLoaded', () => {
   function prepareSvgTypewriter(textPathEl) {
     if (!textPathEl) {
       return [];
+    }
+
+    if (textPathEl.dataset.typeReady === '1') {
+      const existing = Array.from(textPathEl.querySelectorAll('.svg-type-char'));
+      gsap.set(existing, { opacity: 0 });
+      return existing;
     }
 
     const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -249,6 +261,7 @@ document.addEventListener('DOMContentLoaded', () => {
       tspans.push(tspan);
     }
 
+    textPathEl.dataset.typeReady = '1';
     gsap.set(tspans, { opacity: 0 });
     return tspans;
   }
@@ -298,332 +311,577 @@ document.addEventListener('DOMContentLoaded', () => {
     );
   }
 
-  // =========================================
-  // Section 1: Cover (plays on load)
-  // =========================================
-  const coverCaret = createCaretController();
-  const coverMetaChars = prepareTypewriter(document.querySelector('.cover-meta'));
-  const coverEyebrowChars = prepareTypewriter(document.querySelector('.cover-eyebrow'));
-  const coverTitleChars = prepareTypewriter(document.querySelector('.cover-title'));
-  const coverSignoffChars = prepareTypewriter(document.querySelector('.cover-signoff'));
-
-  const coverTl = gsap.timeline({
-    onComplete: () => {
-      gsap.delayedCall(0.15, () => coverCaret.clear());
-    },
-  });
-
-  coverTl.fromTo(
-    '.cover-bg',
-    { opacity: 0, scale: 1.08 },
-    { opacity: 1, scale: 1, duration: 0.85, ease: EASE },
-    0
-  );
-
-  coverTl.fromTo(
-    '.cover-silk--top',
-    { opacity: 0, x: 32, y: -20 },
-    { opacity: 0.92, x: 0, y: 0, duration: 0.8, ease: EASE },
-    0.1
-  );
-
-  coverTl.fromTo(
-    '.cover-silk--bottom',
-    { opacity: 0, x: -32, y: 20 },
-    { opacity: 0.92, x: 0, y: 0, duration: 0.8, ease: EASE },
-    0.2
-  );
-
-  addTypingToTimeline(coverTl, coverMetaChars, {
-    charDuration: 0.026,
-    position: 0.25,
-    caret: coverCaret,
-  });
-  addTypingToTimeline(coverTl, coverEyebrowChars, {
-    charDuration: 0.024,
-    position: '+=0.08',
-    caret: coverCaret,
-  });
-  addTypingToTimeline(coverTl, coverTitleChars, {
-    charDuration: 0.032,
-    position: '+=0.06',
-    caret: coverCaret,
-  });
-  addTypingToTimeline(coverTl, coverSignoffChars, {
-    charDuration: 0.028,
-    position: '+=0.08',
-    caret: coverCaret,
-  });
-
-  // Subtle silk parallax on scroll (proportional to element height)
-  gsap.to('.cover-silk-wrap--top', {
-    yPercent: -6,
-    ease: 'none',
-    scrollTrigger: {
-      trigger: '.section-cover',
-      start: 'top top',
-      end: 'bottom top',
-      scrub: true,
-    },
-  });
-
-  gsap.to('.cover-silk-wrap--bottom', {
-    yPercent: 6,
-    ease: 'none',
-    scrollTrigger: {
-      trigger: '.section-cover',
-      start: 'top top',
-      end: 'bottom top',
-      scrub: true,
-    },
-  });
+  const mm = gsap.matchMedia();
 
   // =========================================
-  // Section 2: Lời mời (scroll-triggered)
+  // DESKTOP (>= 900px) — Original 16:9 Timelines
   // =========================================
-  const inviteCaret = createCaretController();
-  const inviteHeadingChars = prepareTypewriter(document.querySelector('.invite-heading'));
-  const inviteBodyNodes = document.querySelectorAll('.invite-body');
-  const inviteBody1Chars = prepareTypewriter(inviteBodyNodes[0]);
-  const inviteBody2Chars = prepareTypewriter(inviteBodyNodes[1]);
+  mm.add('(min-width: 900px)', () => {
+    // Section 1: Cover (plays on load)
+    const coverCaret = createCaretController();
+    const coverMetaChars = prepareTypewriter(document.querySelector('.cover-meta'));
+    const coverEyebrowChars = prepareTypewriter(document.querySelector('.cover-eyebrow'));
+    const coverTitleChars = prepareTypewriter(document.querySelector('.cover-title'));
+    const coverSignoffChars = prepareTypewriter(document.querySelector('.cover-signoff'));
 
-  const inviteTl = gsap.timeline({
-    scrollTrigger: {
-      trigger: '.section-invite',
-      start: getTriggerStart('.section-invite'),
-      once: true,
-    },
-    onComplete: () => {
-      gsap.delayedCall(0.15, () => inviteCaret.clear());
-    },
-  });
-
-  inviteTl.from(
-    '.js-invite-art',
-    { opacity: 0, y: 24, scale: 0.98, duration: DURATION, ease: EASE },
-    0
-  );
-
-  inviteTl.from(
-    '.js-invite-card',
-    { opacity: 0, y: 24, duration: DURATION, ease: EASE },
-    0.08
-  );
-
-  inviteTl.from(
-    '.js-invite-avatar',
-    { opacity: 0, scale: 0.86, y: 24, duration: 0.65, ease: EASE },
-    0.18
-  );
-
-  addTypingToTimeline(inviteTl, inviteHeadingChars, {
-    charDuration: 0.034,
-    position: 0.45,
-    caret: inviteCaret,
-  });
-  addTypingToTimeline(inviteTl, inviteBody1Chars, {
-    charDuration: 0.017,
-    position: '+=0.08',
-    caret: inviteCaret,
-  });
-  addTypingToTimeline(inviteTl, inviteBody2Chars, {
-    charDuration: 0.015,
-    position: '+=0.1',
-    caret: inviteCaret,
-  });
-
-  inviteTl.from(
-    '.js-invite-confetti',
-    { opacity: 0, scale: 0.72, y: 28, rotation: -12, duration: DURATION, ease: EASE },
-    '-=0.4'
-  );
-
-  // =========================================
-  // Section 3: Thời gian & Địa điểm (scroll-triggered)
-  // =========================================
-  const scheduleCaret = createCaretController();
-  const scheduleDateChars = prepareTypewriter(document.querySelector('.schedule-date'));
-  const scheduleTimeChars = prepareTypewriter(document.querySelector('.schedule-time'));
-  const scheduleVenueChars = prepareTypewriter(document.querySelector('.schedule-venue'));
-
-  const ringPath = document.querySelector('.js-ring-path');
-  if (ringPath && typeof ringPath.getTotalLength === 'function') {
-    const ringLength = ringPath.getTotalLength();
-    gsap.set(ringPath, {
-      strokeDasharray: ringLength,
-      strokeDashoffset: ringLength,
-    });
-  }
-
-  const scheduleTl = gsap.timeline({
-    scrollTrigger: {
-      trigger: '.section-schedule',
-      start: getTriggerStart('.section-schedule'),
-      once: true,
-    },
-    onComplete: () => {
-      gsap.delayedCall(0.15, () => scheduleCaret.clear());
-    },
-  });
-
-  scheduleTl.from(
-    '.js-schedule-art',
-    { opacity: 0, y: 24, duration: DURATION, ease: EASE },
-    0
-  );
-
-  if (ringPath) {
-    scheduleTl.to(
-      ringPath,
-      { strokeDashoffset: 0, duration: 0.85, ease: EASE },
-      0.25
-    );
-  }
-
-  addTypingToTimeline(scheduleTl, scheduleDateChars, {
-    charDuration: 0.03,
-    position: 0.8,
-    caret: scheduleCaret,
-  });
-  addTypingToTimeline(scheduleTl, scheduleTimeChars, {
-    charDuration: 0.03,
-    position: '+=0.08',
-    caret: scheduleCaret,
-  });
-  addTypingToTimeline(scheduleTl, scheduleVenueChars, {
-    charDuration: 0.026,
-    position: '+=0.08',
-    caret: scheduleCaret,
-  });
-
-  scheduleTl.from(
-    '.js-schedule-person',
-    { opacity: 0, y: 36, scale: 0.98, duration: 0.75, ease: EASE },
-    '-=0.55'
-  );
-
-  // [TODO: Section 4 & Section 5 animation sẽ thêm vào đây sau]
-
-  // =========================================
-  // Section 6: Form xác nhận tham dự RSVP (scroll-triggered)
-  // =========================================
-  const rsvpCaret = createCaretController();
-  const rsvpTitleChars = prepareTypewriter(document.querySelector('.rsvp-title'));
-  const rsvpArcChars = prepareSvgTypewriter(document.getElementById('rsvp-arc-textpath'));
-
-  const rsvpTl = gsap.timeline({
-    scrollTrigger: {
-      trigger: '.section-rsvp',
-      start: getTriggerStart('.section-rsvp'),
-      once: true,
-    },
-    onComplete: () => {
-      gsap.delayedCall(0.15, () => rsvpCaret.clear());
-    },
-  });
-
-  rsvpTl.from(
-    '.js-rsvp-silk',
-    { opacity: 0, y: 24, duration: DURATION, ease: EASE },
-    0
-  );
-
-  rsvpTl.from(
-    '.js-rsvp-card',
-    { opacity: 0, y: 28, scale: 0.97, duration: DURATION, ease: EASE },
-    0.08
-  );
-
-  addTypingToTimeline(rsvpTl, rsvpTitleChars, {
-    charDuration: 0.032,
-    position: 0.35,
-    caret: rsvpCaret,
-  });
-
-  rsvpTl.from(
-    '.js-rsvp-field',
-    { opacity: 0, y: 18, duration: 0.55, stagger: 0.1, ease: EASE },
-    0.45
-  );
-
-  rsvpTl.from(
-    '.js-rsvp-face',
-    { opacity: 0, y: 34, scale: 0.88, rotation: 5, duration: DURATION, ease: EASE },
-    0.3
-  );
-
-  if (rsvpArcChars.length) {
-    rsvpTl.to(
-      rsvpArcChars,
-      {
-        opacity: 1,
-        duration: 0.01,
-        ease: 'none',
-        stagger: 0.036,
+    const coverTl = gsap.timeline({
+      onComplete: () => {
+        gsap.delayedCall(0.15, () => coverCaret.clear());
       },
-      0.72
+    });
+
+    coverTl.fromTo(
+      '.cover-bg',
+      { opacity: 0, scale: 1.08 },
+      { opacity: 1, scale: 1, duration: 0.85, ease: EASE },
+      0
     );
-  }
 
-  // =========================================
-  // Section 7: Gallery ảnh Polaroid (scroll-triggered)
-  // =========================================
-  const galleryCaret = createCaretController();
-  const galleryHeadingChars = prepareTypewriter(document.querySelector('.gallery-heading'));
-  const galleryQuoteChars = prepareTypewriter(document.querySelector('.gallery-quote'));
+    coverTl.fromTo(
+      '.cover-silk--top',
+      { opacity: 0, x: 32, y: -20 },
+      { opacity: 0.92, x: 0, y: 0, duration: 0.8, ease: EASE },
+      0.1
+    );
 
-  const galleryTl = gsap.timeline({
-    scrollTrigger: {
-      trigger: '.section-gallery',
-      start: getTriggerStart('.section-gallery'),
-      once: true,
-    },
-    onComplete: () => {
-      gsap.delayedCall(0.15, () => galleryCaret.clear());
-    },
+    coverTl.fromTo(
+      '.cover-silk--bottom',
+      { opacity: 0, x: -32, y: 20 },
+      { opacity: 0.92, x: 0, y: 0, duration: 0.8, ease: EASE },
+      0.2
+    );
+
+    addTypingToTimeline(coverTl, coverMetaChars, {
+      charDuration: 0.026,
+      position: 0.25,
+      caret: coverCaret,
+    });
+    addTypingToTimeline(coverTl, coverEyebrowChars, {
+      charDuration: 0.024,
+      position: '+=0.08',
+      caret: coverCaret,
+    });
+    addTypingToTimeline(coverTl, coverTitleChars, {
+      charDuration: 0.032,
+      position: '+=0.06',
+      caret: coverCaret,
+    });
+    addTypingToTimeline(coverTl, coverSignoffChars, {
+      charDuration: 0.028,
+      position: '+=0.08',
+      caret: coverCaret,
+    });
+
+    // Subtle silk parallax on scroll (<= 40px amplitude on outer wrapper)
+    gsap.to('.cover-silk-wrap--top', {
+      y: -30,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.section-cover',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: true,
+      },
+    });
+
+    gsap.to('.cover-silk-wrap--bottom', {
+      y: 30,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.section-cover',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: true,
+      },
+    });
+
+    // Section 2: Lời mời (scroll-triggered)
+    const inviteCaret = createCaretController();
+    const inviteHeadingChars = prepareTypewriter(document.querySelector('.invite-heading'));
+    const inviteBodyNodes = document.querySelectorAll('.invite-body');
+    const inviteBody1Chars = prepareTypewriter(inviteBodyNodes[0]);
+    const inviteBody2Chars = prepareTypewriter(inviteBodyNodes[1]);
+
+    const inviteTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '.section-invite',
+        start: TRIGGER_START,
+        once: true,
+      },
+      onComplete: () => {
+        gsap.delayedCall(0.15, () => inviteCaret.clear());
+      },
+    });
+
+    inviteTl.from(
+      '.js-invite-art',
+      { opacity: 0, y: 24, scale: 0.98, duration: DURATION, ease: EASE },
+      0
+    );
+
+    inviteTl.from(
+      '.js-invite-card',
+      { opacity: 0, y: 24, duration: DURATION, ease: EASE },
+      0.08
+    );
+
+    inviteTl.from(
+      '.js-invite-avatar',
+      { opacity: 0, scale: 0.86, y: 24, duration: 0.65, ease: EASE },
+      0.18
+    );
+
+    addTypingToTimeline(inviteTl, inviteHeadingChars, {
+      charDuration: 0.034,
+      position: 0.45,
+      caret: inviteCaret,
+    });
+    addTypingToTimeline(inviteTl, inviteBody1Chars, {
+      charDuration: 0.017,
+      position: '+=0.08',
+      caret: inviteCaret,
+    });
+    addTypingToTimeline(inviteTl, inviteBody2Chars, {
+      charDuration: 0.015,
+      position: '+=0.1',
+      caret: inviteCaret,
+    });
+
+    inviteTl.from(
+      '.js-invite-confetti',
+      { opacity: 0, scale: 0.72, y: 28, rotation: -12, duration: DURATION, ease: EASE },
+      '-=0.4'
+    );
+
+    // Section 3: Thời gian & Địa điểm (scroll-triggered)
+    const scheduleCaret = createCaretController();
+    const scheduleDateChars = prepareTypewriter(document.querySelector('.schedule-date'));
+    const scheduleTimeChars = prepareTypewriter(document.querySelector('.schedule-time'));
+    const scheduleVenueChars = prepareTypewriter(document.querySelector('.schedule-venue'));
+
+    const ringPath = document.querySelector('.js-ring-path');
+    if (ringPath && typeof ringPath.getTotalLength === 'function') {
+      const ringLength = ringPath.getTotalLength();
+      gsap.set(ringPath, {
+        strokeDasharray: ringLength,
+        strokeDashoffset: ringLength,
+      });
+    }
+
+    const scheduleTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '.section-schedule',
+        start: TRIGGER_START,
+        once: true,
+      },
+      onComplete: () => {
+        gsap.delayedCall(0.15, () => scheduleCaret.clear());
+      },
+    });
+
+    scheduleTl.from(
+      '.js-schedule-art',
+      { opacity: 0, y: 24, duration: DURATION, ease: EASE },
+      0
+    );
+
+    if (ringPath) {
+      scheduleTl.to(
+        ringPath,
+        { strokeDashoffset: 0, duration: 0.85, ease: EASE },
+        0.25
+      );
+    }
+
+    addTypingToTimeline(scheduleTl, scheduleDateChars, {
+      charDuration: 0.03,
+      position: 0.8,
+      caret: scheduleCaret,
+    });
+    addTypingToTimeline(scheduleTl, scheduleTimeChars, {
+      charDuration: 0.03,
+      position: '+=0.08',
+      caret: scheduleCaret,
+    });
+    addTypingToTimeline(scheduleTl, scheduleVenueChars, {
+      charDuration: 0.026,
+      position: '+=0.08',
+      caret: scheduleCaret,
+    });
+
+    scheduleTl.from(
+      '.js-schedule-person',
+      { opacity: 0, y: 36, scale: 0.98, duration: 0.75, ease: EASE },
+      '-=0.55'
+    );
+
+    // Section 6: Form xác nhận tham dự RSVP (scroll-triggered)
+    const rsvpCaret = createCaretController();
+    const rsvpTitleChars = prepareTypewriter(document.querySelector('.rsvp-title'));
+    const rsvpArcChars = prepareSvgTypewriter(document.getElementById('rsvp-arc-textpath'));
+
+    const rsvpTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '.section-rsvp',
+        start: TRIGGER_START,
+        once: true,
+      },
+      onComplete: () => {
+        gsap.delayedCall(0.15, () => rsvpCaret.clear());
+      },
+    });
+
+    rsvpTl.from(
+      '.js-rsvp-silk',
+      { opacity: 0, y: 24, duration: DURATION, ease: EASE },
+      0
+    );
+
+    rsvpTl.from(
+      '.js-rsvp-card',
+      { opacity: 0, y: 28, scale: 0.97, duration: DURATION, ease: EASE },
+      0.08
+    );
+
+    addTypingToTimeline(rsvpTl, rsvpTitleChars, {
+      charDuration: 0.032,
+      position: 0.35,
+      caret: rsvpCaret,
+    });
+
+    rsvpTl.from(
+      '.js-rsvp-field',
+      { opacity: 0, y: 18, duration: 0.55, stagger: 0.1, ease: EASE },
+      0.45
+    );
+
+    rsvpTl.from(
+      '.js-rsvp-face',
+      { opacity: 0, y: 34, scale: 0.88, rotation: 5, duration: DURATION, ease: EASE },
+      0.3
+    );
+
+    if (rsvpArcChars.length) {
+      rsvpTl.to(
+        rsvpArcChars,
+        {
+          opacity: 1,
+          duration: 0.01,
+          ease: 'none',
+          stagger: 0.036,
+        },
+        0.72
+      );
+    }
+
+    // Section 7: Gallery ảnh Polaroid (scroll-triggered)
+    const galleryCaret = createCaretController();
+    const galleryHeadingChars = prepareTypewriter(document.querySelector('.gallery-heading'));
+    const galleryQuoteChars = prepareTypewriter(document.querySelector('.gallery-quote'));
+
+    const galleryTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '.section-gallery',
+        start: TRIGGER_START,
+        once: true,
+      },
+      onComplete: () => {
+        gsap.delayedCall(0.15, () => galleryCaret.clear());
+      },
+    });
+
+    galleryTl.from(
+      '.js-gallery-dot',
+      { opacity: 0, scale: 0.4, duration: 0.45, stagger: 0.05, ease: EASE },
+      0
+    );
+
+    addTypingToTimeline(galleryTl, galleryHeadingChars, {
+      charDuration: 0.032,
+      position: 0.15,
+      caret: galleryCaret,
+    });
+
+    galleryTl.from(
+      '.js-gallery-stamp',
+      { opacity: 0, scale: 0.86, y: 20, duration: DURATION, stagger: 0.12, ease: EASE },
+      0.35
+    );
+
+    galleryTl.from(
+      '.js-polaroid',
+      { opacity: 0, y: 36, scale: 0.92, duration: DURATION, stagger: 0.16, ease: EASE },
+      0.55
+    );
+
+    galleryTl.from(
+      '.js-gallery-postmark',
+      { opacity: 0, y: 24, duration: DURATION, ease: EASE },
+      0
+    );
+
+    galleryTl.fromTo(
+      '.js-gallery-signature',
+      { opacity: 0, clipPath: 'inset(0 100% 0 0)' },
+      { opacity: 1, clipPath: 'inset(0 0% 0 0)', duration: 0.85, ease: EASE },
+      1.25
+    );
+
+    addTypingToTimeline(galleryTl, galleryQuoteChars, {
+      charDuration: 0.032,
+      position: 1.55,
+      caret: galleryCaret,
+    });
   });
 
-  galleryTl.from(
-    '.js-gallery-dot',
-    { opacity: 0, scale: 0.4, duration: 0.45, stagger: 0.05, ease: EASE },
-    0
-  );
+  // =========================================
+  // MOBILE (< 900px) — Canva Vertical Design DAHez-b0yUk
+  // =========================================
+  mm.add('(max-width: 899px)', () => {
+    // Section 1: Mobile Cover (plays on load)
+    const mCoverCaret = createCaretController();
+    const mCoverTypeNodes = Array.from(document.querySelectorAll('.js-m-cover-type'));
+    const mCoverCharGroups = mCoverTypeNodes.map((el) => prepareTypewriter(el));
 
-  addTypingToTimeline(galleryTl, galleryHeadingChars, {
-    charDuration: 0.032,
-    position: 0.15,
-    caret: galleryCaret,
-  });
+    const mCoverTl = gsap.timeline({
+      onComplete: () => {
+        gsap.delayedCall(0.15, () => mCoverCaret.clear());
+      },
+    });
 
-  galleryTl.from(
-    '.js-gallery-stamp',
-    { opacity: 0, scale: 0.86, y: 20, duration: DURATION, stagger: 0.12, ease: EASE },
-    0.35
-  );
+    mCoverTl.from('.js-m-cover-silk', { opacity: 0, duration: DURATION, ease: EASE }, 0);
+    mCoverTl.from(
+      '.js-m-cover-deco',
+      { opacity: 0, scale: 0.94, duration: DURATION, stagger: 0.1, ease: EASE },
+      0.1
+    );
+    mCoverTl.from(
+      '.js-m-cover-person',
+      { opacity: 0, y: 30, scale: 0.98, duration: 0.8, ease: EASE },
+      0.15
+    );
 
-  galleryTl.from(
-    '.js-polaroid',
-    { opacity: 0, y: 36, scale: 0.92, duration: DURATION, stagger: 0.16, ease: EASE },
-    0.55
-  );
+    mCoverCharGroups.forEach((chars, idx) => {
+      addTypingToTimeline(mCoverTl, chars, {
+        charDuration: idx === 1 ? 0.028 : 0.022,
+        position: idx === 0 ? 0.25 : '+=0.06',
+        caret: mCoverCaret,
+      });
+    });
 
-  galleryTl.from(
-    '.js-gallery-postmark',
-    { opacity: 0, y: 24, duration: DURATION, ease: EASE },
-    0
-  );
+    // Section 2: Mobile Invitation (scroll-triggered)
+    const mInviteCaret = createCaretController();
+    const mInviteHeadingChars = prepareTypewriter(document.querySelector('.invite-heading'));
+    const mInviteBodyNodes = document.querySelectorAll('.invite-body');
+    const mInviteBody1Chars = prepareTypewriter(mInviteBodyNodes[0]);
+    const mInviteBody2Chars = prepareTypewriter(mInviteBodyNodes[1]);
 
-  galleryTl.fromTo(
-    '.js-gallery-signature',
-    { opacity: 0, clipPath: 'inset(0 100% 0 0)' },
-    { opacity: 1, clipPath: 'inset(0 0% 0 0)', duration: 0.85, ease: EASE },
-    1.25
-  );
+    const mInviteTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '.section-invite',
+        start: 'top 65%',
+        once: true,
+      },
+      onComplete: () => {
+        gsap.delayedCall(0.15, () => mInviteCaret.clear());
+      },
+    });
 
-  addTypingToTimeline(galleryTl, galleryQuoteChars, {
-    charDuration: 0.032,
-    position: 1.55,
-    caret: galleryCaret,
+    mInviteTl.from('.js-m-invite-silk', { opacity: 0, duration: DURATION, ease: EASE }, 0);
+    mInviteTl.from(
+      '.js-m-invite-deco',
+      { opacity: 0, y: 18, duration: DURATION, stagger: 0.1, ease: EASE },
+      0.08
+    );
+    mInviteTl.from(
+      '.invite-letter-wrap',
+      { opacity: 0, y: 24, scale: 0.96, duration: DURATION, ease: EASE },
+      0.12
+    );
+    mInviteTl.from(
+      '.js-invite-avatar',
+      { opacity: 0, scale: 0.84, y: 18, duration: DURATION, ease: EASE },
+      0.22
+    );
+
+    addTypingToTimeline(mInviteTl, mInviteHeadingChars, {
+      charDuration: 0.03,
+      position: 0.42,
+      caret: mInviteCaret,
+    });
+    addTypingToTimeline(mInviteTl, mInviteBody1Chars, {
+      charDuration: 0.015,
+      position: '+=0.06',
+      caret: mInviteCaret,
+    });
+    addTypingToTimeline(mInviteTl, mInviteBody2Chars, {
+      charDuration: 0.013,
+      position: '+=0.08',
+      caret: mInviteCaret,
+    });
+
+    mInviteTl.from(
+      '.js-invite-confetti',
+      { opacity: 0, scale: 0.72, y: 22, rotation: -10, duration: DURATION, ease: EASE },
+      '-=0.35'
+    );
+
+    // Section 3: Mobile Schedule (scroll-triggered)
+    const mScheduleCaret = createCaretController();
+    const mScheduleNoteChars = prepareTypewriter(document.querySelector('.js-m-schedule-note'));
+    const mScheduleDateChars = prepareTypewriter(document.querySelector('.schedule-date'));
+    const mScheduleTimeChars = prepareTypewriter(document.querySelector('.schedule-time'));
+    const mScheduleVenueChars = prepareTypewriter(document.querySelector('.schedule-venue'));
+
+    const mRingPath = document.querySelector('.js-ring-path');
+    if (mRingPath && typeof mRingPath.getTotalLength === 'function') {
+      const ringLength = mRingPath.getTotalLength();
+      gsap.set(mRingPath, {
+        strokeDasharray: ringLength,
+        strokeDashoffset: ringLength,
+      });
+    }
+
+    const mScheduleTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '.section-schedule',
+        start: 'top 65%',
+        once: true,
+      },
+      onComplete: () => {
+        gsap.delayedCall(0.15, () => mScheduleCaret.clear());
+      },
+    });
+
+    mScheduleTl.from('.js-m-schedule-silk', { opacity: 0, duration: DURATION, ease: EASE }, 0);
+    mScheduleTl.from('.js-m-schedule-deco', { opacity: 0, y: -16, duration: DURATION, ease: EASE }, 0.06);
+    mScheduleTl.from('.js-m-schedule-cal', { opacity: 0, y: 20, duration: DURATION, ease: EASE }, 0.12);
+
+    addTypingToTimeline(mScheduleTl, mScheduleNoteChars, {
+      charDuration: 0.025,
+      position: 0.28,
+      caret: mScheduleCaret,
+    });
+
+    if (mRingPath) {
+      mScheduleTl.to(
+        mRingPath,
+        { strokeDashoffset: 0, duration: 0.85, ease: EASE },
+        0.38
+      );
+    }
+
+    addTypingToTimeline(mScheduleTl, mScheduleDateChars, {
+      charDuration: 0.028,
+      position: 0.72,
+      caret: mScheduleCaret,
+    });
+    addTypingToTimeline(mScheduleTl, mScheduleTimeChars, {
+      charDuration: 0.028,
+      position: '+=0.06',
+      caret: mScheduleCaret,
+    });
+    addTypingToTimeline(mScheduleTl, mScheduleVenueChars, {
+      charDuration: 0.024,
+      position: '+=0.06',
+      caret: mScheduleCaret,
+    });
+
+    mScheduleTl.from(
+      '.js-m-schedule-person',
+      { opacity: 0, y: 36, scale: 0.97, duration: DURATION, ease: EASE },
+      0.35
+    );
+
+    // Section 6: Mobile RSVP (scroll-triggered)
+    const mRsvpCaret = createCaretController();
+    const mRsvpTitleChars = prepareTypewriter(document.querySelector('.rsvp-title'));
+
+    const mRsvpTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '.section-rsvp',
+        start: 'top 65%',
+        once: true,
+      },
+      onComplete: () => {
+        gsap.delayedCall(0.15, () => mRsvpCaret.clear());
+      },
+    });
+
+    mRsvpTl.from('.js-m-rsvp-silk', { opacity: 0, duration: DURATION, ease: EASE }, 0);
+    mRsvpTl.from(
+      '.js-rsvp-card',
+      { opacity: 0, y: 26, scale: 0.96, duration: DURATION, ease: EASE },
+      0.08
+    );
+
+    addTypingToTimeline(mRsvpTl, mRsvpTitleChars, {
+      charDuration: 0.03,
+      position: 0.3,
+      caret: mRsvpCaret,
+    });
+
+    mRsvpTl.from(
+      '.js-rsvp-field',
+      { opacity: 0, y: 16, duration: 0.55, stagger: 0.09, ease: EASE },
+      0.42
+    );
+
+    mRsvpTl.from(
+      '.js-m-rsvp-watcher',
+      { opacity: 0, scale: 0.78, y: 14, rotation: -8, duration: DURATION, ease: EASE },
+      0.6
+    );
+
+    // Section 7: Mobile Gallery (scroll-triggered)
+    const mGalleryCaret = createCaretController();
+    const mGalleryHeadingChars = prepareTypewriter(document.querySelector('.gallery-heading'));
+    const mGalleryQuoteChars = prepareTypewriter(document.querySelector('.gallery-quote'));
+
+    const mGalleryTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '.section-gallery',
+        start: 'top 70%',
+        once: true,
+      },
+      onComplete: () => {
+        gsap.delayedCall(0.15, () => mGalleryCaret.clear());
+      },
+    });
+
+    mGalleryTl.from('.js-m-gallery-silk', { opacity: 0, duration: DURATION, ease: EASE }, 0);
+    mGalleryTl.from(
+      '.js-gallery-stamp',
+      { opacity: 0, scale: 0.88, y: 16, duration: DURATION, stagger: 0.12, ease: EASE },
+      0.12
+    );
+    mGalleryTl.from(
+      '.js-polaroid',
+      { opacity: 0, y: 28, scale: 0.92, duration: DURATION, stagger: 0.14, ease: EASE },
+      0.24
+    );
+    mGalleryTl.from(
+      '.js-m-gallery-postmark',
+      { opacity: 0, scale: 0.82, duration: DURATION, ease: EASE },
+      0.48
+    );
+    mGalleryTl.fromTo(
+      '.js-gallery-signature',
+      { opacity: 0, clipPath: 'inset(0 100% 0 0)' },
+      { opacity: 1, clipPath: 'inset(0 0% 0 0)', duration: 0.85, ease: EASE },
+      0.68
+    );
+
+    addTypingToTimeline(mGalleryTl, mGalleryHeadingChars, {
+      charDuration: 0.03,
+      position: 0.92,
+      caret: mGalleryCaret,
+    });
+    addTypingToTimeline(mGalleryTl, mGalleryQuoteChars, {
+      charDuration: 0.028,
+      position: '+=0.1',
+      caret: mGalleryCaret,
+    });
   });
 
   // Refresh trigger measurements after web fonts and images finish loading
