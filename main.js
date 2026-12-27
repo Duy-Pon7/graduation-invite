@@ -185,7 +185,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const EASE = 'power3.out';
   const DURATION = 0.7;
-  const TRIGGER_START = 'top 55%';
+  const TRIGGER_START = 'top 65%';
 
   const segmenter =
     typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function'
@@ -413,16 +413,17 @@ document.addEventListener('DOMContentLoaded', () => {
       },
     });
 
+    inviteTl.from('.js-m-invite-silk', { opacity: 0, duration: DURATION, ease: EASE }, 0);
     inviteTl.from(
-      '.js-invite-art',
-      { opacity: 0, y: 24, scale: 0.98, duration: DURATION, ease: EASE },
-      0
+      '.js-m-invite-deco',
+      { opacity: 0, y: 18, duration: DURATION, stagger: 0.1, ease: EASE },
+      0.08
     );
 
     inviteTl.from(
-      '.js-invite-card',
-      { opacity: 0, y: 24, duration: DURATION, ease: EASE },
-      0.08
+      '.invite-letter-wrap',
+      { opacity: 0, y: 24, scale: 0.96, duration: DURATION, ease: EASE },
+      0.12
     );
 
     inviteTl.from(
@@ -479,10 +480,12 @@ document.addEventListener('DOMContentLoaded', () => {
       },
     });
 
+    scheduleTl.from('.js-m-schedule-silk', { opacity: 0, duration: DURATION, ease: EASE }, 0);
+
     scheduleTl.from(
-      '.js-schedule-art',
-      { opacity: 0, y: 24, duration: DURATION, ease: EASE },
-      0
+      '.js-d-cal-card',
+      { opacity: 0, y: 26, scale: 0.96, duration: DURATION, ease: EASE },
+      0.08
     );
 
     if (ringPath) {
@@ -534,8 +537,9 @@ document.addEventListener('DOMContentLoaded', () => {
       },
     });
 
-    mapTl.from('.js-d-map-silk', { opacity: 0, duration: DURATION, ease: EASE }, 0);
-    mapTl.from('.js-map-stamp', { opacity: 0, scale: 0.88, duration: DURATION, ease: EASE }, 0.08);
+    mapTl.from('.js-m-map-silk', { opacity: 0, duration: DURATION, ease: EASE }, 0);
+    mapTl.from('.js-map-deco', { opacity: 0, y: 16, duration: DURATION, stagger: 0.1, ease: EASE }, 0.06);
+    mapTl.from('.js-map-stamp', { opacity: 0, scale: 0.88, duration: DURATION, ease: EASE }, 0.1);
     mapTl.from('.js-map-frame', { opacity: 0, y: 28, scale: 0.97, duration: DURATION, ease: EASE }, 0.14);
     mapTl.from('.js-map-note', { opacity: 0, y: 26, scale: 0.96, duration: DURATION, ease: EASE }, 0.24);
 
@@ -574,8 +578,8 @@ document.addEventListener('DOMContentLoaded', () => {
       },
     });
 
-    noteTl.from('.js-d-note-silk', { opacity: 0, duration: DURATION, ease: EASE }, 0);
-    noteTl.from('.js-d-note-deco', { opacity: 0, y: -16, duration: DURATION, ease: EASE }, 0.06);
+    noteTl.from('.js-m-note-silk', { opacity: 0, duration: DURATION, ease: EASE }, 0);
+    noteTl.from('.js-note-deco', { opacity: 0, y: 14, duration: DURATION, ease: EASE }, 0.06);
     noteTl.from('.js-note-card', { opacity: 0, y: 26, scale: 0.96, duration: DURATION, ease: EASE }, 0.12);
     noteTl.from(
       '.js-note-stamp',
@@ -625,11 +629,7 @@ document.addEventListener('DOMContentLoaded', () => {
       },
     });
 
-    rsvpTl.from(
-      '.js-rsvp-silk',
-      { opacity: 0, y: 24, duration: DURATION, ease: EASE },
-      0
-    );
+    rsvpTl.from('.js-m-rsvp-silk', { opacity: 0, duration: DURATION, ease: EASE }, 0);
 
     rsvpTl.from(
       '.js-rsvp-card',
@@ -684,10 +684,12 @@ document.addEventListener('DOMContentLoaded', () => {
       },
     });
 
+    galleryTl.from('.js-m-gallery-silk', { opacity: 0, duration: DURATION, ease: EASE }, 0);
+
     galleryTl.from(
       '.js-gallery-dot',
       { opacity: 0, scale: 0.4, duration: 0.45, stagger: 0.05, ease: EASE },
-      0
+      0.06
     );
 
     addTypingToTimeline(galleryTl, galleryHeadingChars, {
@@ -709,9 +711,9 @@ document.addEventListener('DOMContentLoaded', () => {
     );
 
     galleryTl.from(
-      '.js-gallery-postmark',
-      { opacity: 0, y: 24, duration: DURATION, ease: EASE },
-      0
+      '.js-m-gallery-postmark',
+      { opacity: 0, scale: 0.82, duration: DURATION, ease: EASE },
+      0.4
     );
 
     galleryTl.fromTo(

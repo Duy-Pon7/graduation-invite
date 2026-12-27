@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Courier+Prime:wght@400&family=Dancing+Script:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Over+The+Rainbow&family=Playfair+Display:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=7">
+  <link rel="stylesheet" href="./style.css?v=8">
 </head>
 <body>
   <main>
@@ -80,13 +80,6 @@
         <img class="m-invite-rose js-m-invite-deco" src="./assets/mobile/invite-rose.svg" alt="" aria-hidden="true">
         <img class="m-invite-leaves js-m-invite-deco" src="./assets/mobile/leaves.svg" alt="" aria-hidden="true">
 
-        <img
-          class="invite-paper-art js-invite-art"
-          src="./assets/page_2/Graduation%20Invitation.pptx%20(1).webp?v=2"
-          alt=""
-          aria-hidden="true"
-        >
-
         <div class="invite-avatar js-invite-avatar">
           <img
             src="./assets/page_2/Graduation%20Invitation.pptx.webp"
@@ -136,12 +129,21 @@
           <img src="./assets/mobile/schedule-person.webp" alt="Khánh Vân trong lễ phục tốt nghiệp">
         </div>
 
-        <img
-          class="schedule-calendar-art js-schedule-art"
-          src="./assets/page_3/Graduation%20Invitation.pptx%20(1).webp?v=2"
-          alt=""
-          aria-hidden="true"
-        >
+        <div class="d-cal-card js-d-cal-card" aria-hidden="true">
+          <svg class="d-cal-grid" viewBox="0 0 600 500" fill="none">
+            <line x1="0" y1="125" x2="600" y2="125" stroke="#D1CBC7" stroke-width="2" />
+            <line x1="0" y1="275" x2="600" y2="275" stroke="#D1CBC7" stroke-width="2" />
+            <line x1="0" y1="425" x2="600" y2="425" stroke="#D1CBC7" stroke-width="2" />
+            <line x1="150" y1="0" x2="150" y2="500" stroke="#D1CBC7" stroke-width="2" />
+            <line x1="450" y1="0" x2="450" y2="500" stroke="#D1CBC7" stroke-width="2" />
+          </svg>
+          <span class="d-cal-num d-cal-num--9">9</span>
+          <span class="d-cal-num d-cal-num--10">10</span>
+          <span class="d-cal-num d-cal-num--16">16</span>
+          <img class="d-cal-arrow d-cal-arrow--tl" src="./assets/mobile/schedule-arrow-curve.svg" alt="">
+          <img class="d-cal-arrow d-cal-arrow--curly" src="./assets/mobile/schedule-arrow-curly.svg" alt="">
+          <img class="d-cal-arrow d-cal-arrow--mid" src="./assets/mobile/schedule-arrow-small.webp" alt="">
+        </div>
 
         <div class="schedule-highlight">
           <svg class="schedule-ring-svg" viewBox="0 0 420 460" fill="none" aria-hidden="true">
@@ -174,12 +176,6 @@
     <!-- Section 4: Bản đồ & Điểm hẹn (Khu D) -->
     <section id="map" class="section section-map">
       <img class="m-silk m-silk--flip-y js-m-map-silk" src="./assets/mobile/silk.webp" alt="" aria-hidden="true">
-      <img
-        class="d-section-silk js-d-map-silk"
-        src="./assets/page_6/Graduation%20Invitation.pptx.webp?v=2"
-        alt=""
-        aria-hidden="true"
-      >
       <div class="stage map-stage">
         <img class="m-map-rose js-map-deco" src="./assets/mobile/invite-rose.svg" alt="" aria-hidden="true">
         <img class="m-map-leaves js-map-deco" src="./assets/mobile/leaves.svg" alt="" aria-hidden="true">
@@ -220,15 +216,8 @@
     <!-- Section 5: Lưu ý nhỏ & Polaroid gợi ý pose -->
     <section id="note" class="section section-note">
       <img class="m-silk js-m-note-silk" src="./assets/mobile/silk.webp" alt="" aria-hidden="true">
-      <img
-        class="d-section-silk d-section-silk--flip js-d-note-silk"
-        src="./assets/page_6/Graduation%20Invitation.pptx.webp?v=2"
-        alt=""
-        aria-hidden="true"
-      >
       <div class="stage note-stage">
         <img class="m-note-rose js-note-deco" src="./assets/mobile/invite-rose.svg" alt="" aria-hidden="true">
-        <img class="d-note-leaves js-d-note-deco" src="./assets/mobile/leaves.svg" alt="" aria-hidden="true">
 
         <div class="note-layout">
           <div class="note-collage">
@@ -277,12 +266,6 @@
     <!-- Section 6: Form xác nhận tham dự RSVP -->
     <section id="rsvp" class="section section-rsvp">
       <img class="m-silk m-silk--flip-y js-m-rsvp-silk" src="./assets/mobile/silk.webp" alt="" aria-hidden="true">
-      <img
-        class="rsvp-silk js-rsvp-silk"
-        src="./assets/page_6/Graduation%20Invitation.pptx.webp?v=2"
-        alt=""
-        aria-hidden="true"
-      >
 
       <div class="rsvp-layout">
         <div class="rsvp-card js-rsvp-card">
@@ -425,13 +408,6 @@
             >
           </figure>
 
-          <div class="gallery-postmark js-gallery-postmark" aria-hidden="true">
-            <img
-              src="./assets/page_7/Graduation%20Invitation.pptx%20(5).webp?v=2"
-              alt=""
-            >
-          </div>
-
           <div class="gallery-signature js-gallery-signature" aria-hidden="true">
             <img
               src="./assets/page_7/Graduation%20Invitation.pptx%20(3).webp"
@@ -447,6 +423,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
-  <script src="./main.js?v=6" defer></script>
+  <script src="./main.js?v=8" defer></script>
 </body>
 </html>
