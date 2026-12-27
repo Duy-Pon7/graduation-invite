@@ -338,13 +338,6 @@ document.addEventListener('DOMContentLoaded', () => {
     );
 
     coverTl.fromTo(
-      '.cover-silk--top',
-      { opacity: 0, x: 32, y: -20 },
-      { opacity: 0.92, x: 0, y: 0, duration: 0.8, ease: EASE },
-      0.1
-    );
-
-    coverTl.fromTo(
       '.cover-silk--bottom',
       { opacity: 0, x: -32, y: 20 },
       { opacity: 0.92, x: 0, y: 0, duration: 0.8, ease: EASE },
@@ -373,17 +366,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Subtle silk parallax on scroll (<= 40px amplitude on outer wrapper)
-    gsap.to('.cover-silk-wrap--top', {
-      y: -30,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: '.section-cover',
-        start: 'top top',
-        end: 'bottom top',
-        scrub: true,
-      },
-    });
-
     gsap.to('.cover-silk-wrap--bottom', {
       y: 30,
       ease: 'none',

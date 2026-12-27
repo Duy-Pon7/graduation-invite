@@ -133,12 +133,6 @@ img {
   will-change: transform;
 }
 
-.cover-silk-wrap--top {
-  top: 0;
-  right: -4%;
-  width: clamp(240px, 30vw, 520px);
-}
-
 .cover-silk-wrap--bottom {
   bottom: -10%;
   left: -4%;
