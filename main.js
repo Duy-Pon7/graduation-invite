@@ -515,6 +515,100 @@ document.addEventListener('DOMContentLoaded', () => {
       '-=0.55'
     );
 
+    // Section 4: Bản đồ & Điểm hẹn (scroll-triggered)
+    const mapCaret = createCaretController();
+    const mapHeadingChars = prepareTypewriter(document.querySelector('.map-note-heading'));
+    const mapItemCharGroups = Array.from(document.querySelectorAll('.map-note-item')).map((el) =>
+      prepareTypewriter(el)
+    );
+    const mapClosingChars = prepareTypewriter(document.querySelector('.map-note-closing'));
+
+    const mapTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '.section-map',
+        start: TRIGGER_START,
+        once: true,
+      },
+      onComplete: () => {
+        gsap.delayedCall(0.15, () => mapCaret.clear());
+      },
+    });
+
+    mapTl.from('.js-d-map-silk', { opacity: 0, duration: DURATION, ease: EASE }, 0);
+    mapTl.from('.js-map-stamp', { opacity: 0, scale: 0.88, duration: DURATION, ease: EASE }, 0.08);
+    mapTl.from('.js-map-frame', { opacity: 0, y: 28, scale: 0.97, duration: DURATION, ease: EASE }, 0.14);
+    mapTl.from('.js-map-note', { opacity: 0, y: 26, scale: 0.96, duration: DURATION, ease: EASE }, 0.24);
+
+    addTypingToTimeline(mapTl, mapHeadingChars, {
+      charDuration: 0.026,
+      position: 0.45,
+      caret: mapCaret,
+    });
+    mapItemCharGroups.forEach((chars) => {
+      addTypingToTimeline(mapTl, chars, {
+        charDuration: 0.012,
+        position: '+=0.05',
+        caret: mapCaret,
+      });
+    });
+    addTypingToTimeline(mapTl, mapClosingChars, {
+      charDuration: 0.02,
+      position: '+=0.08',
+      caret: mapCaret,
+    });
+
+    // Section 5: Lưu ý nhỏ & Polaroids (scroll-triggered)
+    const noteCaret = createCaretController();
+    const noteHeadingChars = prepareTypewriter(document.querySelector('.note-card-heading'));
+    const noteBodyChars = prepareTypewriter(document.querySelector('.note-card-body'));
+    const noteClosingChars = prepareTypewriter(document.querySelector('.note-card-closing'));
+
+    const noteTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '.section-note',
+        start: TRIGGER_START,
+        once: true,
+      },
+      onComplete: () => {
+        gsap.delayedCall(0.15, () => noteCaret.clear());
+      },
+    });
+
+    noteTl.from('.js-d-note-silk', { opacity: 0, duration: DURATION, ease: EASE }, 0);
+    noteTl.from('.js-d-note-deco', { opacity: 0, y: -16, duration: DURATION, ease: EASE }, 0.06);
+    noteTl.from('.js-note-card', { opacity: 0, y: 26, scale: 0.96, duration: DURATION, ease: EASE }, 0.12);
+    noteTl.from(
+      '.js-note-stamp',
+      { opacity: 0, scale: 0.86, duration: DURATION, stagger: 0.12, ease: EASE },
+      0.16
+    );
+    noteTl.from(
+      '.js-note-polaroid',
+      { opacity: 0, y: 32, scale: 0.92, duration: DURATION, stagger: 0.15, ease: EASE },
+      0.28
+    );
+
+    addTypingToTimeline(noteTl, noteHeadingChars, {
+      charDuration: 0.028,
+      position: 0.35,
+      caret: noteCaret,
+    });
+    addTypingToTimeline(noteTl, noteBodyChars, {
+      charDuration: 0.013,
+      position: '+=0.06',
+      caret: noteCaret,
+    });
+    noteTl.from(
+      '.js-note-divider',
+      { opacity: 0, scaleX: 0, duration: 0.5, ease: EASE },
+      '+=0.05'
+    );
+    addTypingToTimeline(noteTl, noteClosingChars, {
+      charDuration: 0.02,
+      position: '+=0.05',
+      caret: noteCaret,
+    });
+
     // Section 6: Form xác nhận tham dự RSVP (scroll-triggered)
     const rsvpCaret = createCaretController();
     const rsvpTitleChars = prepareTypewriter(document.querySelector('.rsvp-title'));
@@ -754,7 +848,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     mScheduleTl.from('.js-m-schedule-silk', { opacity: 0, duration: DURATION, ease: EASE }, 0);
-    mScheduleTl.from('.js-m-schedule-deco', { opacity: 0, y: -16, duration: DURATION, ease: EASE }, 0.06);
     mScheduleTl.from('.js-m-schedule-cal', { opacity: 0, y: 20, duration: DURATION, ease: EASE }, 0.12);
 
     addTypingToTimeline(mScheduleTl, mScheduleNoteChars, {
@@ -792,6 +885,101 @@ document.addEventListener('DOMContentLoaded', () => {
       { opacity: 0, y: 36, scale: 0.97, duration: DURATION, ease: EASE },
       0.35
     );
+
+    // Section 4: Mobile Bản đồ & Điểm hẹn (scroll-triggered)
+    const mMapCaret = createCaretController();
+    const mMapHeadingChars = prepareTypewriter(document.querySelector('.map-note-heading'));
+    const mMapItemCharGroups = Array.from(document.querySelectorAll('.map-note-item')).map((el) =>
+      prepareTypewriter(el)
+    );
+    const mMapClosingChars = prepareTypewriter(document.querySelector('.map-note-closing'));
+
+    const mMapTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '.section-map',
+        start: 'top 65%',
+        once: true,
+      },
+      onComplete: () => {
+        gsap.delayedCall(0.15, () => mMapCaret.clear());
+      },
+    });
+
+    mMapTl.from('.js-m-map-silk', { opacity: 0, duration: DURATION, ease: EASE }, 0);
+    mMapTl.from('.js-map-deco', { opacity: 0, y: 16, duration: DURATION, stagger: 0.1, ease: EASE }, 0.08);
+    mMapTl.from('.js-map-stamp', { opacity: 0, scale: 0.88, duration: DURATION, ease: EASE }, 0.12);
+    mMapTl.from('.js-map-frame', { opacity: 0, y: 24, scale: 0.97, duration: DURATION, ease: EASE }, 0.16);
+    mMapTl.from('.js-map-note', { opacity: 0, y: 22, scale: 0.96, duration: DURATION, ease: EASE }, 0.3);
+
+    addTypingToTimeline(mMapTl, mMapHeadingChars, {
+      charDuration: 0.025,
+      position: 0.45,
+      caret: mMapCaret,
+    });
+    mMapItemCharGroups.forEach((chars) => {
+      addTypingToTimeline(mMapTl, chars, {
+        charDuration: 0.011,
+        position: '+=0.05',
+        caret: mMapCaret,
+      });
+    });
+    addTypingToTimeline(mMapTl, mMapClosingChars, {
+      charDuration: 0.018,
+      position: '+=0.06',
+      caret: mMapCaret,
+    });
+
+    // Section 5: Mobile Lưu ý nhỏ & Polaroids (scroll-triggered)
+    const mNoteCaret = createCaretController();
+    const mNoteHeadingChars = prepareTypewriter(document.querySelector('.note-card-heading'));
+    const mNoteBodyChars = prepareTypewriter(document.querySelector('.note-card-body'));
+    const mNoteClosingChars = prepareTypewriter(document.querySelector('.note-card-closing'));
+
+    const mNoteTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '.section-note',
+        start: 'top 65%',
+        once: true,
+      },
+      onComplete: () => {
+        gsap.delayedCall(0.15, () => mNoteCaret.clear());
+      },
+    });
+
+    mNoteTl.from('.js-m-note-silk', { opacity: 0, duration: DURATION, ease: EASE }, 0);
+    mNoteTl.from('.js-note-deco', { opacity: 0, y: 14, duration: DURATION, ease: EASE }, 0.08);
+    mNoteTl.from(
+      '.js-note-stamp',
+      { opacity: 0, scale: 0.86, duration: DURATION, stagger: 0.12, ease: EASE },
+      0.12
+    );
+    mNoteTl.from(
+      '.js-note-polaroid',
+      { opacity: 0, y: 28, scale: 0.92, duration: DURATION, stagger: 0.14, ease: EASE },
+      0.22
+    );
+    mNoteTl.from('.js-note-card', { opacity: 0, y: 24, scale: 0.96, duration: DURATION, ease: EASE }, 0.36);
+
+    addTypingToTimeline(mNoteTl, mNoteHeadingChars, {
+      charDuration: 0.026,
+      position: 0.5,
+      caret: mNoteCaret,
+    });
+    addTypingToTimeline(mNoteTl, mNoteBodyChars, {
+      charDuration: 0.012,
+      position: '+=0.05',
+      caret: mNoteCaret,
+    });
+    mNoteTl.from(
+      '.js-note-divider',
+      { opacity: 0, scaleX: 0, duration: 0.5, ease: EASE },
+      '+=0.04'
+    );
+    addTypingToTimeline(mNoteTl, mNoteClosingChars, {
+      charDuration: 0.018,
+      position: '+=0.04',
+      caret: mNoteCaret,
+    });
 
     // Section 6: Mobile RSVP (scroll-triggered)
     const mRsvpCaret = createCaretController();

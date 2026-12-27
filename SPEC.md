@@ -44,6 +44,16 @@
 
 &#x20; - Bố cục 2 cột trên Desktop (16:9) phải chuyển sang xếp dọc hợp lý trên Mobile, tuyệt đối không để ảnh tách nền che chữ hoặc che nút bấm, và không gây cuộn ngang (`overflow-x: clip`).
 
+&#x20; - \*\*Nối liền mạch giữa các trang (Seamless continuity trên Mobile):\*\* Mọi thành phần/họa tiết tràn qua ranh giới giữa 2 trang liên tiếp trong Canva bắt buộc phải được tự động chỉnh sao cho nối liền thành một chuỗi dọc thống nhất, không bị cắt rời hay tạo khe hở (không dùng `overflow: hidden` cắt ngang ở mép section). Cụ thể:
+
+&#x20;   - Dải lụa nền (`silk`) nối lật dọc liên tục qua các trang.
+
+&#x20;   - Nhánh lá trắng (`leaves`) nối liền giữa mép dưới Trang 2 ↔ mép trên Trang 3 (và mép dưới Trang 4 ↔ mép trên Trang 5).
+
+&#x20;   - Góc tờ lịch trắng + phần đuôi váy tốt nghiệp nối liền mạch từ mép dưới Trang 3 tràn sang mép trên Trang 4.
+
+&#x20;   - Bất kỳ chi tiết trang trí/ảnh nào tràn qua mép giữa 2 trang liên tiếp trong Canva đều phải được ghép thành một phần tử liền khối hoặc căn khớp chính xác trên bản Mobile.
+
 
 
 \## 3. Cấu trúc từng Section (Từ trên xuống dưới)
