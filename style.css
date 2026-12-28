@@ -626,35 +626,78 @@ img {
   box-shadow: 0 22px 48px rgba(15, 2, 4, 0.45);
 }
 
+.map-note-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
 .map-note-heading {
-  font-family: var(--font-script);
+  font-family: var(--font-lora);
   font-weight: 700;
-  font-size: clamp(1.9rem, 2.75vw, 2.65rem);
+  font-size: clamp(1.42rem, 2vw, 1.95rem);
   line-height: 1.2;
   color: #3F1316;
-  margin-bottom: 1rem;
+  margin-bottom: 0;
+}
+
+.map-signpost-icon {
+  width: clamp(34px, 3.4vw, 48px);
+  height: auto;
+  flex-shrink: 0;
+  transform: translateY(-4px);
 }
 
 .map-note-list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
-  margin-bottom: 1.5rem;
+  gap: 0.55rem;
+  margin-bottom: 1.15rem;
 }
 
 .map-note-item {
-  font-family: var(--font-script);
-  font-weight: 600;
-  font-size: clamp(1.22rem, 1.65vw, 1.62rem);
-  line-height: 1.45;
-  color: #6F3A27;
+  font-family: var(--font-lora);
+  font-weight: 500;
+  font-size: clamp(0.95rem, 1.16vw, 1.14rem);
+  line-height: 1.48;
+  color: #542B20;
+}
+
+.map-note-contact {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-lora);
+  font-weight: 700;
+  font-size: clamp(1.12rem, 1.48vw, 1.42rem);
+  color: #3F1316;
+  margin-bottom: 0.9rem;
+}
+
+.map-contact-link {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(63, 19, 22, 0.35);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.map-contact-link:hover {
+  color: #8B1E24;
+  border-bottom-color: #8B1E24;
+}
+
+.map-phone-icon {
+  width: clamp(22px, 2.2vw, 32px);
+  height: auto;
+  flex-shrink: 0;
 }
 
 .map-note-closing {
   font-family: var(--font-script);
   font-weight: 700;
-  font-size: clamp(1.3rem, 1.75vw, 1.72rem);
+  font-size: clamp(1.25rem, 1.65vw, 1.6rem);
   line-height: 1.35;
   color: #8B1E24;
   text-align: center;
@@ -718,22 +761,43 @@ img {
   box-shadow: 0 22px 48px rgba(15, 2, 4, 0.45);
 }
 
+.note-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+}
+
 .note-card-heading {
   font-family: var(--font-ui);
   font-weight: 700;
-  font-size: clamp(1.45rem, 2vw, 1.95rem);
+  font-size: clamp(1.6rem, 2.25vw, 2.2rem);
   color: #7A151B;
   text-align: left;
-  margin-bottom: 1rem;
+  margin-bottom: 0;
+}
+
+.note-exclaim-icon {
+  width: clamp(54px, 5.4vw, 76px);
+  height: auto;
+  flex-shrink: 0;
+  margin-top: -0.35rem;
 }
 
 .note-card-body {
-  font-family: var(--font-ui);
-  font-weight: 500;
-  font-size: clamp(1.02rem, 1.32vw, 1.28rem);
-  line-height: 1.68;
-  color: #4A251C;
-  text-align: center;
+  font-family: var(--font-lora);
+  font-weight: 600;
+  font-size: clamp(1rem, 1.24vw, 1.22rem);
+  line-height: 1.65;
+  color: #3F1316;
+  text-align: left;
+  text-indent: 2.2em;
+}
+
+.note-highlight {
+  color: #C83228;
+  font-weight: 700;
 }
 
 .note-card-divider {
@@ -741,7 +805,7 @@ img {
   width: 42%;
   height: 2px;
   background: #B8937E;
-  margin: 1.5rem auto;
+  margin: 1.45rem auto;
   opacity: 0.85;
   transform-origin: center;
 }
@@ -750,7 +814,7 @@ img {
   font-family: var(--font-lora);
   font-style: italic;
   font-weight: 700;
-  font-size: clamp(1.08rem, 1.42vw, 1.4rem);
+  font-size: clamp(0.98rem, 1.22vw, 1.2rem);
   line-height: 1.5;
   color: #8B1E24;
   text-align: center;
@@ -1795,11 +1859,11 @@ img {
   .map-note-wrap {
     position: absolute;
     left: 8.2%;
-    top: 67.6%;
+    top: 66.8%;
     width: 83.6%;
-    height: 27.8%;
+    height: 29.2%;
     transform: rotate(-2deg);
-    padding: 4.4cqw 5.5cqw 3.8cqw;
+    padding: 3.4cqw 5.2cqw 3.2cqw;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -1807,23 +1871,42 @@ img {
     box-shadow: 0 2cqw 4.5cqw rgba(15, 2, 4, 0.4);
   }
 
+  .map-note-head {
+    gap: 1.8cqw;
+    margin-bottom: 1.1cqw;
+  }
+
   .map-note-heading {
-    font-size: 4.4cqw;
-    margin-bottom: 1.6cqw;
+    font-size: 3.85cqw;
+  }
+
+  .map-signpost-icon {
+    width: 7.4cqw;
+    transform: translateY(-0.6cqw);
   }
 
   .map-note-list {
-    gap: 1.1cqw;
-    margin-bottom: 2.2cqw;
+    gap: 0.75cqw;
+    margin-bottom: 1.7cqw;
   }
 
   .map-note-item {
-    font-size: 3.1cqw;
+    font-size: 2.38cqw;
     line-height: 1.38;
   }
 
+  .map-note-contact {
+    font-size: 3.45cqw;
+    gap: 1.4cqw;
+    margin-bottom: 1.25cqw;
+  }
+
+  .map-phone-icon {
+    width: 5cqw;
+  }
+
   .map-note-closing {
-    font-size: 3.35cqw;
+    font-size: 3.15cqw;
     line-height: 1.3;
   }
 
@@ -1927,7 +2010,7 @@ img {
     width: 84.8%;
     height: 34.4%;
     transform: rotate(-2deg);
-    padding: 4.5cqw 6.5cqw;
+    padding: 4.4cqw 6.2cqw 4.2cqw;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -1935,29 +2018,38 @@ img {
     box-shadow: 0 2cqw 4.5cqw rgba(15, 2, 4, 0.4);
   }
 
+  .note-card-head {
+    margin-bottom: 1.6cqw;
+  }
+
   .note-card-heading {
-    font-size: 4.5cqw;
+    font-size: 5.4cqw;
     color: #7A151B;
     text-align: left;
-    margin-bottom: 1.5cqw;
+  }
+
+  .note-exclaim-icon {
+    width: 13.5cqw;
+    margin-top: -1cqw;
   }
 
   .note-card-body {
-    font-size: 3.15cqw;
-    line-height: 1.48;
-    color: #4A251C;
-    text-align: center;
+    font-size: 2.95cqw;
+    line-height: 1.52;
+    color: #3F1316;
+    text-align: left;
+    text-indent: 5.8cqw;
   }
 
   .note-card-divider {
     width: 34%;
     height: 0.25cqw;
-    margin: 3cqw auto;
+    margin: 2.6cqw auto;
   }
 
   .note-card-closing {
-    font-size: 3.2cqw;
-    line-height: 1.42;
+    font-size: 2.6cqw;
+    line-height: 1.35;
     color: #8B1E24;
     text-align: center;
   }

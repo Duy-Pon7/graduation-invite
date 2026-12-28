@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Courier+Prime:wght@400&family=Dancing+Script:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Over+The+Rainbow&family=Playfair+Display:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=9">
+  <link rel="stylesheet" href="./style.css?v=10">
 </head>
 <body>
   <main>
@@ -193,13 +193,30 @@
             <span class="washi-tape washi-tape--tl" aria-hidden="true"></span>
             <span class="washi-tape washi-tape--br" aria-hidden="true"></span>
             <article class="map-note">
-              <h2 class="map-note-heading js-type">Hướng dẫn tới Khu D nè:</h2>
+              <div class="map-note-head">
+                <h2 class="map-note-heading js-type">Hướng dẫn tới Khu D nè:</h2>
+                <svg class="map-signpost-icon js-map-signpost" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <rect x="29" y="10" width="6" height="46" rx="2" fill="#B67B52" />
+                  <ellipse cx="32" cy="56" rx="14" ry="3.5" fill="#D9CBB9" opacity="0.7" />
+                  <path d="M12 14H46L53 20.5L46 27H12C10.9 27 10 26.1 10 25V16C10 14.9 10.9 14 12 14Z" fill="#7AB3A8" />
+                  <path d="M19 30H52C53.1 30 54 30.9 54 32V40C54 41.1 53.1 42 52 42H19L12 36L19 30Z" fill="#C9A882" />
+                  <path d="M12 17.5H45.5L49 20.5" stroke="#EAF6F3" stroke-width="1.5" stroke-linecap="round" opacity="0.75" />
+                  <path d="M20 33.5H51" stroke="#F6EFE2" stroke-width="1.5" stroke-linecap="round" opacity="0.65" />
+                </svg>
+              </div>
               <ul class="map-note-list">
-                <li class="map-note-item js-type">• ĐH Công nghệ Kỹ thuật (HCMUTE) – Đường Võ Văn Ngân</li>
+                <li class="map-note-item js-type">ĐH Công nghệ Kỹ thuật (HCMUTE) – số 1 đường Võ Văn Ngân, Thủ Đức</li>
                 <li class="map-note-item js-type">• Cổng Chính (Võ Văn Ngân) → đi thẳng qua Cổng bảo vệ trong → tới Khu D</li>
-                <li class="map-note-item js-type">• Cổng Lê Văn Chí → gửi xe → đi qua khu Hội trường là tới Khu D</li>
+                <li class="map-note-item js-type">• Cổng Lê Văn Chí → bãi xe → đi qua khu Hội trường → tới Khu D</li>
               </ul>
-              <p class="map-note-closing js-type">Tới nơi cứ nhắn hoặc gọi mình ra đón liền nhó!&nbsp;♥</p>
+              <p class="map-note-contact">
+                <span class="map-contact-text js-type">Contact: <a class="map-contact-link" href="tel:0858626963">0858 626 963</a></span>
+                <svg class="map-phone-icon js-map-phone" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <path d="M14.6 7.5C16.2 6.6 18.2 7.1 19.3 8.6L22.2 12.8C23.1 14.1 23 15.9 21.8 17.1L19.4 19.5C18.9 20 18.8 20.8 19.1 21.4C20.4 24.1 23.9 27.6 26.6 28.9C27.2 29.2 28 29.1 28.5 28.6L30.9 26.2C32.1 25 33.9 24.9 35.2 25.8L39.4 28.7C40.9 29.8 41.4 31.8 40.5 33.4L38.7 36.6C37.4 38.9 34.8 40.2 32.1 39.7C24.2 38.3 9.7 23.8 8.3 15.9C7.8 13.2 9.1 10.6 11.4 9.3L14.6 7.5Z" fill="#C73031" stroke="#8B1E24" stroke-width="2" stroke-linejoin="round" />
+                  <path d="M15.5 11.5C16.4 11 17.5 11.3 18.1 12.1L20 14.8" stroke="#F8CFCB" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+                </svg>
+              </p>
+              <p class="map-note-closing js-type">! Đến là tiếp - Gọi là đón !&nbsp;♥</p>
             </article>
           </div>
         </div>
@@ -246,10 +263,22 @@
             <span class="washi-tape washi-tape--tl" aria-hidden="true"></span>
             <span class="washi-tape washi-tape--br" aria-hidden="true"></span>
             <article class="note-card">
-              <h2 class="note-card-heading js-type">Lưu ý nhỏ</h2>
-              <p class="note-card-body js-type">Thay vì mang hoa, bạn hãy chuẩn bị<br>một vài dáng pose thật hài hước trên<br>Pinterest để cùng mình tạo nên<br>những bức ảnh kỷ niệm thật vui nhé!</p>
+              <div class="note-card-head">
+                <h2 class="note-card-heading js-type">Lưu ý nhỏ</h2>
+                <svg class="note-exclaim-icon js-note-exclaim" viewBox="0 0 96 80" fill="none" aria-hidden="true">
+                  <g fill="#C83228">
+                    <path d="M12 18L26 14L31 54L22 56L12 18Z" />
+                    <circle cx="29" cy="67" r="5" />
+                    <path d="M40 10L57 8L54 51L44 51L40 10Z" />
+                    <circle cx="49" cy="63" r="5.5" />
+                    <path d="M70 15L86 22L72 56L63 52L70 15Z" />
+                    <circle cx="64" cy="66" r="5" />
+                  </g>
+                </svg>
+              </div>
+              <p class="note-card-body js-type">Thay vì mang hoa, fen hãy <span class="note-highlight">chuẩn bị một vài dáng pose</span> thật “mắc cừi” trên Pinterest để cùng Khánh Vân tạo nên những bức ảnh kỷ niệm thật vui nhé!</p>
               <span class="note-card-divider js-note-divider" aria-hidden="true"></span>
-              <p class="note-card-closing js-type">Sự có mặt của bạn đã là món quà<br>tuyệt vời rồi.</p>
+              <p class="note-card-closing js-type">Sự có mặt của fen đã là món quà tuyệt vời của cổ gòi =))</p>
             </article>
           </div>
         </div>
@@ -416,6 +445,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
-  <script src="./main.js?v=9" defer></script>
+  <script src="./main.js?v=10" defer></script>
 </body>
 </html>

@@ -212,22 +212,34 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const fragment = document.createDocumentFragment();
     const chars = [];
-    const nodes = Array.from(element.childNodes);
 
-    for (const node of nodes) {
-      if (node.nodeType === Node.TEXT_NODE) {
-        const graphemes = splitGraphemes(node.textContent);
-        for (const ch of graphemes) {
-          const span = document.createElement('span');
-          span.className = 'type-char';
-          span.textContent = ch;
-          fragment.appendChild(span);
-          chars.push(span);
+    function walkNodes(parent, target) {
+      for (const node of Array.from(parent.childNodes)) {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const graphemes = splitGraphemes(node.textContent);
+          for (const ch of graphemes) {
+            const span = document.createElement('span');
+            span.className = 'type-char';
+            span.textContent = ch;
+            target.appendChild(span);
+            chars.push(span);
+          }
+        } else if (node.nodeType === Node.ELEMENT_NODE) {
+          if (node.tagName === 'BR') {
+            target.appendChild(document.createElement('br'));
+          } else {
+            const clone = document.createElement(node.tagName.toLowerCase());
+            for (const attr of Array.from(node.attributes)) {
+              clone.setAttribute(attr.name, attr.value);
+            }
+            walkNodes(node, clone);
+            target.appendChild(clone);
+          }
         }
-      } else if (node.nodeType === Node.ELEMENT_NODE && node.tagName === 'BR') {
-        fragment.appendChild(document.createElement('br'));
       }
     }
+
+    walkNodes(element, fragment);
 
     element.textContent = '';
     element.appendChild(fragment);
@@ -506,6 +518,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const mapItemCharGroups = Array.from(document.querySelectorAll('.map-note-item')).map((el) =>
       prepareTypewriter(el)
     );
+    const mapContactChars = prepareTypewriter(document.querySelector('.map-contact-text'));
     const mapClosingChars = prepareTypewriter(document.querySelector('.map-note-closing'));
 
     const mapTl = gsap.timeline({
@@ -526,20 +539,27 @@ document.addEventListener('DOMContentLoaded', () => {
     mapTl.from('.js-map-note', { opacity: 0, y: 26, scale: 0.96, duration: DURATION, ease: EASE }, 0.24);
 
     addTypingToTimeline(mapTl, mapHeadingChars, {
-      charDuration: 0.026,
+      charDuration: 0.024,
       position: 0.45,
       caret: mapCaret,
     });
+    mapTl.from('.js-map-signpost', { opacity: 0, scale: 0.65, y: 8, duration: 0.45, ease: EASE }, '-=0.1');
     mapItemCharGroups.forEach((chars) => {
       addTypingToTimeline(mapTl, chars, {
-        charDuration: 0.012,
-        position: '+=0.05',
+        charDuration: 0.011,
+        position: '+=0.04',
         caret: mapCaret,
       });
     });
+    addTypingToTimeline(mapTl, mapContactChars, {
+      charDuration: 0.02,
+      position: '+=0.06',
+      caret: mapCaret,
+    });
+    mapTl.from('.js-map-phone', { opacity: 0, scale: 0.65, rotation: -18, duration: 0.45, ease: EASE }, '-=0.05');
     addTypingToTimeline(mapTl, mapClosingChars, {
       charDuration: 0.02,
-      position: '+=0.08',
+      position: '+=0.06',
       caret: mapCaret,
     });
 
@@ -579,6 +599,7 @@ document.addEventListener('DOMContentLoaded', () => {
       position: 0.35,
       caret: noteCaret,
     });
+    noteTl.from('.js-note-exclaim', { opacity: 0, scale: 0.65, rotation: -12, duration: 0.45, ease: EASE }, '-=0.05');
     addTypingToTimeline(noteTl, noteBodyChars, {
       charDuration: 0.013,
       position: '+=0.06',
@@ -876,6 +897,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const mMapItemCharGroups = Array.from(document.querySelectorAll('.map-note-item')).map((el) =>
       prepareTypewriter(el)
     );
+    const mMapContactChars = prepareTypewriter(document.querySelector('.map-contact-text'));
     const mMapClosingChars = prepareTypewriter(document.querySelector('.map-note-closing'));
 
     const mMapTl = gsap.timeline({
@@ -896,20 +918,27 @@ document.addEventListener('DOMContentLoaded', () => {
     mMapTl.from('.js-map-note', { opacity: 0, y: 22, scale: 0.96, duration: DURATION, ease: EASE }, 0.3);
 
     addTypingToTimeline(mMapTl, mMapHeadingChars, {
-      charDuration: 0.025,
+      charDuration: 0.023,
       position: 0.45,
       caret: mMapCaret,
     });
+    mMapTl.from('.js-map-signpost', { opacity: 0, scale: 0.65, y: 8, duration: 0.45, ease: EASE }, '-=0.1');
     mMapItemCharGroups.forEach((chars) => {
       addTypingToTimeline(mMapTl, chars, {
-        charDuration: 0.011,
-        position: '+=0.05',
+        charDuration: 0.01,
+        position: '+=0.04',
         caret: mMapCaret,
       });
     });
+    addTypingToTimeline(mMapTl, mMapContactChars, {
+      charDuration: 0.018,
+      position: '+=0.05',
+      caret: mMapCaret,
+    });
+    mMapTl.from('.js-map-phone', { opacity: 0, scale: 0.65, rotation: -18, duration: 0.45, ease: EASE }, '-=0.05');
     addTypingToTimeline(mMapTl, mMapClosingChars, {
       charDuration: 0.018,
-      position: '+=0.06',
+      position: '+=0.05',
       caret: mMapCaret,
     });
 
@@ -949,6 +978,7 @@ document.addEventListener('DOMContentLoaded', () => {
       position: 0.5,
       caret: mNoteCaret,
     });
+    mNoteTl.from('.js-note-exclaim', { opacity: 0, scale: 0.65, rotation: -12, duration: 0.45, ease: EASE }, '-=0.05');
     addTypingToTimeline(mNoteTl, mNoteBodyChars, {
       charDuration: 0.012,
       position: '+=0.05',
