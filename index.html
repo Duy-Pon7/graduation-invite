@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Courier+Prime:wght@400&family=Dancing+Script:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Over+The+Rainbow&family=Playfair+Display:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=10">
+  <link rel="stylesheet" href="./style.css?v=12">
 </head>
 <body>
   <main>
@@ -102,22 +102,42 @@
     <section id="schedule" class="section section-schedule">
       <img class="m-silk js-m-schedule-silk" src="./assets/mobile/silk.webp" alt="" aria-hidden="true">
       <div class="stage schedule-stage">
-        <div class="m-schedule-cal-bg js-m-schedule-cal" aria-hidden="true">
-          <img class="m-cal-sheet" src="./assets/mobile/schedule-cal-sheet.svg" alt="">
-          <svg class="m-cal-lines" viewBox="0 0 2137 3028" fill="none">
-            <line x1="-198" y1="1331" x2="1744" y2="808" stroke="#C5C1BE" stroke-width="4" />
-            <line x1="-171" y1="2326" x2="2005" y2="1741" stroke="#C5C1BE" stroke-width="4" />
-            <line x1="-220" y1="760" x2="430" y2="2940" stroke="#C5C1BE" stroke-width="4" />
-            <line x1="790" y1="590" x2="1445" y2="2780" stroke="#C5C1BE" stroke-width="4" />
+        <div class="m-schedule-cal-group js-m-schedule-cal">
+          <img class="m-cal-sheet" src="./assets/mobile/schedule-cal-sheet.svg" alt="" aria-hidden="true">
+          <svg class="m-cal-lines" viewBox="0 0 2245 3179" fill="none" aria-hidden="true">
+            <line x1="-171.2" y1="1673.9" x2="1866.9" y2="1123.6" stroke="#B4B4B4" stroke-width="3" />
+            <line x1="-138.8" y1="2751.1" x2="2148.2" y2="2134.8" stroke="#B4B4B4" stroke-width="3" />
+            <line x1="487.1" y1="3173.0" x2="-184.0" y2="883.2" stroke="#B4B4B4" stroke-width="3" />
+            <line x1="1555.1" y1="3016.4" x2="843.1" y2="738.8" stroke="#B4B4B4" stroke-width="3" />
           </svg>
-          <span class="m-cal-num m-cal-num--9">9</span>
-          <span class="m-cal-num m-cal-num--10">10</span>
-          <img class="m-cal-arrow m-cal-arrow--tl" src="./assets/mobile/schedule-arrow-curve.svg" alt="">
-          <img class="m-cal-arrow m-cal-arrow--curly" src="./assets/mobile/schedule-arrow-curly.svg" alt="">
-          <img class="m-cal-arrow m-cal-arrow--mid" src="./assets/mobile/schedule-arrow-small.webp" alt="">
-          <img class="m-cal-arrow m-cal-arrow--bl" src="./assets/mobile/schedule-arrow-curve.svg" alt="">
+          <span class="m-cal-num m-cal-num--9" aria-hidden="true">9</span>
+          <span class="m-cal-num m-cal-num--10" aria-hidden="true">10</span>
+          <img class="m-cal-arrow m-cal-arrow--tl" src="./assets/mobile/schedule-arrow-curve.svg" alt="" aria-hidden="true">
+          <img class="m-cal-arrow m-cal-arrow--curly" src="./assets/mobile/schedule-arrow-curly.svg" alt="" aria-hidden="true">
+          <img class="m-cal-arrow m-cal-arrow--mid" src="./assets/mobile/schedule-arrow-small.webp" alt="" aria-hidden="true">
+          <img class="m-cal-arrow m-cal-arrow--bl" src="./assets/mobile/schedule-arrow-curve.svg" alt="" aria-hidden="true">
+          <p class="m-schedule-note js-m-schedule-note">Mình có cái<br>hẹn nè nheeeeeee!!!</p>
+
+          <div class="schedule-highlight">
+            <svg class="schedule-ring-svg" viewBox="0 0 420 460" fill="none" aria-hidden="true">
+              <path
+                class="js-ring-path"
+                d="M 198 32 C 304 18, 396 98, 400 228 C 404 358, 318 442, 202 440 C 86 438, 18 352, 20 224 C 22 104, 108 32, 218 40 C 324 48, 386 142, 382 248 C 378 354, 294 428, 188 424 C 82 420, 32 332, 38 220 C 44 120, 120 44, 208 36"
+                stroke="#C73031"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+
+            <div class="schedule-details">
+              <p class="schedule-date js-type">Thứ 7 - 9.1.2027</p>
+              <p class="schedule-time js-type">10:30 - 13h00</p>
+              <p class="schedule-venue js-type">Đại học Công nghệ Kỹ thuật - Khu D</p>
+            </div>
+          </div>
         </div>
-        <p class="m-schedule-note js-m-schedule-note">Mình có cái<br>hẹn nè nheeeeeee!!!</p>
+
         <div class="m-schedule-person js-m-schedule-person">
           <img src="./assets/mobile/schedule-person.webp" alt="Khánh Vân trong lễ phục tốt nghiệp">
         </div>
@@ -136,25 +156,6 @@
           <img class="d-cal-arrow d-cal-arrow--tl" src="./assets/mobile/schedule-arrow-curve.svg" alt="">
           <img class="d-cal-arrow d-cal-arrow--curly" src="./assets/mobile/schedule-arrow-curly.svg" alt="">
           <img class="d-cal-arrow d-cal-arrow--mid" src="./assets/mobile/schedule-arrow-small.webp" alt="">
-        </div>
-
-        <div class="schedule-highlight">
-          <svg class="schedule-ring-svg" viewBox="0 0 420 460" fill="none" aria-hidden="true">
-            <path
-              class="js-ring-path"
-              d="M 198 32 C 304 18, 396 98, 400 228 C 404 358, 318 442, 202 440 C 86 438, 18 352, 20 224 C 22 104, 108 32, 218 40 C 324 48, 386 142, 382 248 C 378 354, 294 428, 188 424 C 82 420, 32 332, 38 220 C 44 120, 120 44, 208 36"
-              stroke="#C73031"
-              stroke-width="3.2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-
-          <div class="schedule-details">
-            <p class="schedule-date js-type">Thứ 7 - 9.1.2027</p>
-            <p class="schedule-time js-type">10:30 - 13h00</p>
-            <p class="schedule-venue js-type">Đại học Công nghệ Kỹ thuật - Khu D</p>
-          </div>
         </div>
 
         <div class="schedule-person js-schedule-person">
@@ -445,6 +446,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
-  <script src="./main.js?v=10" defer></script>
+  <script src="./main.js?v=11" defer></script>
 </body>
 </html>

@@ -423,9 +423,19 @@ img {
   justify-content: center;
 }
 
+.m-schedule-cal-group {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
 .cover-mobile-stage,
 .m-schedule-leaves,
-.m-schedule-cal-bg,
+.m-cal-sheet,
+.m-cal-lines,
+.m-cal-num,
+.m-cal-arrow,
 .m-schedule-note,
 .m-schedule-person,
 .rsvp-mobile-watcher {
@@ -1554,7 +1564,7 @@ img {
     z-index: 2;
     transform: rotate(-8.3deg);
     background: url('./assets/mobile/invite-paper.webp') center / 100% 100% no-repeat;
-    padding: 5.5cqw 7.5cqw 6.5cqw 7cqw;
+    padding: 8cqw 9cqw 8.5cqw 8.5cqw;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -1571,7 +1581,7 @@ img {
   }
 
   .invite-heading {
-    font-size: 7.8cqw;
+    font-size: 6.8cqw;
     line-height: 1.08;
     text-align: center;
     margin-bottom: 2.2cqw;
@@ -1579,10 +1589,16 @@ img {
   }
 
   .invite-body {
-    font-size: 3.95cqw;
-    line-height: 1.36;
-    text-indent: 5cqw;
-    margin-bottom: 2cqw;
+    font-size: 3.55cqw;
+    line-height: 1.42;
+    text-align: justify;
+    text-align-last: left;
+    text-indent: 4.5cqw;
+    margin-bottom: 1.8cqw;
+  }
+
+  .invite-body:last-child {
+    margin-bottom: 0;
   }
 
   .invite-avatar {
@@ -1639,24 +1655,25 @@ img {
     pointer-events: none;
   }
 
-  .m-schedule-cal-bg {
-    display: block;
+  .m-schedule-cal-group {
     position: absolute;
     inset: 0;
-    z-index: 1;
+    z-index: 2;
     pointer-events: none;
   }
 
   .m-cal-sheet {
+    display: block;
     position: absolute;
-    left: -27.6%;
-    top: 14.5%;
-    width: 133.7%;
-    height: 95.9%;
+    left: -27.58%;
+    top: 14.54%;
+    width: 133.67%;
+    height: 95.91%;
     max-width: none;
   }
 
   .m-cal-lines {
+    display: block;
     position: absolute;
     inset: 0;
     width: 100%;
@@ -1664,114 +1681,143 @@ img {
   }
 
   .m-cal-num {
+    display: block;
     position: absolute;
     font-family: var(--font-serif);
     font-weight: 700;
-    font-size: 6.2cqw;
+    font-size: 5.3cqw;
     color: #3F1316;
-    transform: rotate(-15.4deg);
+    text-align: center;
+    transform: rotate(-15.43deg);
     line-height: 1;
   }
 
   .m-cal-num--9 {
-    left: 42%;
-    top: 41.8%;
+    left: 35.6%;
+    top: 41.6%;
+    width: 18.31%;
   }
 
   .m-cal-num--10 {
-    left: 77.5%;
-    top: 35.8%;
+    left: 71.05%;
+    top: 35.36%;
+    width: 18.31%;
   }
 
   .m-cal-arrow {
+    display: block;
     position: absolute;
     pointer-events: none;
   }
 
   .m-cal-arrow--tl {
-    left: 7.1%;
-    top: 36.9%;
+    left: 7.09%;
+    top: 36.87%;
     width: 10%;
-    transform: rotate(144.6deg);
+    transform: rotate(144.62deg);
   }
 
   .m-cal-arrow--curly {
-    left: 53.7%;
-    top: 38.9%;
-    width: 15%;
-    transform: rotate(-37.9deg);
+    left: 53.64%;
+    top: 38.85%;
+    width: 15.02%;
+    transform: rotate(-37.89deg);
   }
 
   .m-cal-arrow--mid {
-    left: 52.8%;
+    left: 52.78%;
     top: 70%;
-    width: 16.4%;
-    transform: rotate(30deg);
+    width: 16.36%;
+    transform: rotate(29.99deg);
   }
 
   .m-cal-arrow--bl {
     left: 19.1%;
-    top: 88.1%;
+    top: 88.06%;
     width: 10%;
-    transform: rotate(-3.1deg);
+    transform: rotate(-3.05deg);
   }
 
   .m-schedule-note {
     display: block;
     position: absolute;
-    left: 19%;
-    top: 31%;
-    width: 38%;
+    left: 18.33%;
+    top: 32.02%;
+    width: 38.72%;
     z-index: 2;
     font-family: var(--font-script);
     font-weight: 700;
-    font-size: 4.5cqw;
-    line-height: 1.25;
+    font-size: 4.1cqw;
+    line-height: 1.28;
     text-align: center;
     color: #6F3A27;
-    transform: rotate(1.5deg);
+    transform: rotate(1.52deg);
   }
 
   .schedule-highlight {
     position: absolute;
-    left: 0.5%;
-    top: 40.5%;
-    width: 55%;
-    height: 45.5%;
+    inset: 0;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
     z-index: 2;
     margin: 0;
   }
 
+  .schedule-ring-svg {
+    position: absolute;
+    left: 2.17%;
+    top: 40.22%;
+    width: 51.24%;
+    height: 47.15%;
+    transform: rotate(31.58deg);
+  }
+
   .schedule-details {
-    width: 86%;
-    transform: rotate(-17deg);
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: none;
     text-align: left;
-    padding-left: 3cqw;
-    padding-top: 2cqw;
+    padding: 0;
     color: #794233;
   }
 
   .schedule-date {
-    font-size: 5.5cqw;
+    position: absolute;
+    left: 9.2%;
+    top: 53.5%;
+    transform: rotate(-21.96deg);
+    font-size: 4.55cqw;
     line-height: 1.15;
-    margin-bottom: 3cqw;
+    margin: 0;
     white-space: nowrap;
   }
 
   .schedule-time {
-    font-size: 5.3cqw;
+    position: absolute;
+    left: 20.5%;
+    top: 59.5%;
+    transform: rotate(-23.09deg);
+    font-size: 4.55cqw;
     line-height: 1.15;
-    margin-left: 8cqw;
-    margin-bottom: 4.5cqw;
+    margin: 0;
     white-space: nowrap;
   }
 
   .schedule-venue {
-    font-size: 4.4cqw;
+    position: absolute;
+    left: 14.5%;
+    top: 68.5%;
+    width: 33%;
+    max-width: none;
+    transform: rotate(-8.58deg);
+    font-size: 3.75cqw;
     line-height: 1.28;
-    margin-left: 3cqw;
-    max-width: 40cqw;
-    transform: rotate(7deg);
+    margin: 0;
   }
 
   .m-schedule-person {
@@ -1863,7 +1909,7 @@ img {
     width: 83.6%;
     height: 29.2%;
     transform: rotate(-2deg);
-    padding: 3.4cqw 5.2cqw 3.2cqw;
+    padding: 3.6cqw 6.4cqw 3.4cqw;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -1891,7 +1937,7 @@ img {
   }
 
   .map-note-item {
-    font-size: 2.38cqw;
+    font-size: 2.28cqw;
     line-height: 1.38;
   }
 
