@@ -450,6 +450,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Section 3: Thời gian & Địa điểm (scroll-triggered)
     const scheduleCaret = createCaretController();
+    const scheduleNoteChars = prepareTypewriter(document.querySelector('.js-m-schedule-note'));
     const scheduleDateChars = prepareTypewriter(document.querySelector('.schedule-date'));
     const scheduleTimeChars = prepareTypewriter(document.querySelector('.schedule-time'));
     const scheduleVenueChars = prepareTypewriter(document.querySelector('.schedule-venue'));
@@ -477,16 +478,22 @@ document.addEventListener('DOMContentLoaded', () => {
     scheduleTl.from('.js-m-schedule-silk', { opacity: 0, duration: DURATION, ease: EASE }, 0);
 
     scheduleTl.from(
-      '.js-d-cal-card',
+      '.js-m-schedule-cal',
       { opacity: 0, y: 26, scale: 0.96, duration: DURATION, ease: EASE },
       0.08
     );
+
+    addTypingToTimeline(scheduleTl, scheduleNoteChars, {
+      charDuration: 0.024,
+      position: 0.28,
+      caret: scheduleCaret,
+    });
 
     if (ringPath) {
       scheduleTl.to(
         ringPath,
         { strokeDashoffset: 0, duration: 0.85, ease: EASE },
-        0.25
+        0.38
       );
     }
 
@@ -514,10 +521,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Section 4: Bản đồ & Điểm hẹn (scroll-triggered)
     const mapCaret = createCaretController();
-    const mapHeadingChars = prepareTypewriter(document.querySelector('.map-note-heading'));
-    const mapItemCharGroups = Array.from(document.querySelectorAll('.map-note-item')).map((el) =>
-      prepareTypewriter(el)
-    );
     const mapContactChars = prepareTypewriter(document.querySelector('.map-contact-text'));
     const mapClosingChars = prepareTypewriter(document.querySelector('.map-note-closing'));
 
@@ -537,29 +540,16 @@ document.addEventListener('DOMContentLoaded', () => {
     mapTl.from('.js-map-stamp', { opacity: 0, scale: 0.88, duration: DURATION, ease: EASE }, 0.1);
     mapTl.from('.js-map-frame', { opacity: 0, y: 28, scale: 0.97, duration: DURATION, ease: EASE }, 0.14);
     mapTl.from('.js-map-note', { opacity: 0, y: 26, scale: 0.96, duration: DURATION, ease: EASE }, 0.24);
+    mapTl.from('.js-map-phone', { opacity: 0, scale: 0.65, rotation: -18, duration: 0.45, ease: EASE }, 0.42);
 
-    addTypingToTimeline(mapTl, mapHeadingChars, {
-      charDuration: 0.024,
-      position: 0.45,
-      caret: mapCaret,
-    });
-    mapTl.from('.js-map-signpost', { opacity: 0, scale: 0.65, y: 8, duration: 0.45, ease: EASE }, '-=0.1');
-    mapItemCharGroups.forEach((chars) => {
-      addTypingToTimeline(mapTl, chars, {
-        charDuration: 0.011,
-        position: '+=0.04',
-        caret: mapCaret,
-      });
-    });
     addTypingToTimeline(mapTl, mapContactChars, {
-      charDuration: 0.02,
-      position: '+=0.06',
+      charDuration: 0.024,
+      position: 0.48,
       caret: mapCaret,
     });
-    mapTl.from('.js-map-phone', { opacity: 0, scale: 0.65, rotation: -18, duration: 0.45, ease: EASE }, '-=0.05');
     addTypingToTimeline(mapTl, mapClosingChars, {
-      charDuration: 0.02,
-      position: '+=0.06',
+      charDuration: 0.022,
+      position: '+=0.08',
       caret: mapCaret,
     });
 
@@ -893,10 +883,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Section 4: Mobile Bản đồ & Điểm hẹn (scroll-triggered)
     const mMapCaret = createCaretController();
-    const mMapHeadingChars = prepareTypewriter(document.querySelector('.map-note-heading'));
-    const mMapItemCharGroups = Array.from(document.querySelectorAll('.map-note-item')).map((el) =>
-      prepareTypewriter(el)
-    );
     const mMapContactChars = prepareTypewriter(document.querySelector('.map-contact-text'));
     const mMapClosingChars = prepareTypewriter(document.querySelector('.map-note-closing'));
 
@@ -916,29 +902,16 @@ document.addEventListener('DOMContentLoaded', () => {
     mMapTl.from('.js-map-stamp', { opacity: 0, scale: 0.88, duration: DURATION, ease: EASE }, 0.12);
     mMapTl.from('.js-map-frame', { opacity: 0, y: 24, scale: 0.97, duration: DURATION, ease: EASE }, 0.16);
     mMapTl.from('.js-map-note', { opacity: 0, y: 22, scale: 0.96, duration: DURATION, ease: EASE }, 0.3);
+    mMapTl.from('.js-map-phone', { opacity: 0, scale: 0.65, rotation: -18, duration: 0.45, ease: EASE }, 0.42);
 
-    addTypingToTimeline(mMapTl, mMapHeadingChars, {
-      charDuration: 0.023,
-      position: 0.45,
-      caret: mMapCaret,
-    });
-    mMapTl.from('.js-map-signpost', { opacity: 0, scale: 0.65, y: 8, duration: 0.45, ease: EASE }, '-=0.1');
-    mMapItemCharGroups.forEach((chars) => {
-      addTypingToTimeline(mMapTl, chars, {
-        charDuration: 0.01,
-        position: '+=0.04',
-        caret: mMapCaret,
-      });
-    });
     addTypingToTimeline(mMapTl, mMapContactChars, {
-      charDuration: 0.018,
-      position: '+=0.05',
+      charDuration: 0.022,
+      position: 0.48,
       caret: mMapCaret,
     });
-    mMapTl.from('.js-map-phone', { opacity: 0, scale: 0.65, rotation: -18, duration: 0.45, ease: EASE }, '-=0.05');
     addTypingToTimeline(mMapTl, mMapClosingChars, {
-      charDuration: 0.018,
-      position: '+=0.05',
+      charDuration: 0.02,
+      position: '+=0.06',
       caret: mMapCaret,
     });
 

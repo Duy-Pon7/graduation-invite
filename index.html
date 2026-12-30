@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Courier+Prime:wght@400&family=Dancing+Script:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Over+The+Rainbow&family=Playfair+Display:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=12">
+  <link rel="stylesheet" href="./style.css?v=13">
 </head>
 <body>
   <main>
@@ -105,10 +105,17 @@
         <div class="m-schedule-cal-group js-m-schedule-cal">
           <img class="m-cal-sheet" src="./assets/mobile/schedule-cal-sheet.svg" alt="" aria-hidden="true">
           <svg class="m-cal-lines" viewBox="0 0 2245 3179" fill="none" aria-hidden="true">
-            <line x1="-171.2" y1="1673.9" x2="1866.9" y2="1123.6" stroke="#B4B4B4" stroke-width="3" />
-            <line x1="-138.8" y1="2751.1" x2="2148.2" y2="2134.8" stroke="#B4B4B4" stroke-width="3" />
-            <line x1="487.1" y1="3173.0" x2="-184.0" y2="883.2" stroke="#B4B4B4" stroke-width="3" />
-            <line x1="1555.1" y1="3016.4" x2="843.1" y2="738.8" stroke="#B4B4B4" stroke-width="3" />
+            <defs>
+              <clipPath id="calSheetClip">
+                <polygon points="-613.1,1155.1 1657.2,462.6 2381.4,2807.5 105.5,3510.7" />
+              </clipPath>
+            </defs>
+            <g clip-path="url(#calSheetClip)">
+              <line x1="-171.2" y1="1673.9" x2="1866.9" y2="1123.6" stroke="#B4B4B4" stroke-width="3" />
+              <line x1="-138.8" y1="2751.1" x2="2148.2" y2="2134.8" stroke="#B4B4B4" stroke-width="3" />
+              <line x1="487.1" y1="3173.0" x2="-184.0" y2="883.2" stroke="#B4B4B4" stroke-width="3" />
+              <line x1="1555.1" y1="3016.4" x2="843.1" y2="738.8" stroke="#B4B4B4" stroke-width="3" />
+            </g>
           </svg>
           <span class="m-cal-num m-cal-num--9" aria-hidden="true">9</span>
           <span class="m-cal-num m-cal-num--10" aria-hidden="true">10</span>
@@ -142,22 +149,6 @@
           <img src="./assets/mobile/schedule-person.webp" alt="Khánh Vân trong lễ phục tốt nghiệp">
         </div>
 
-        <div class="d-cal-card js-d-cal-card" aria-hidden="true">
-          <svg class="d-cal-grid" viewBox="0 0 600 500" fill="none">
-            <line x1="0" y1="125" x2="600" y2="125" stroke="#D1CBC7" stroke-width="2" />
-            <line x1="0" y1="275" x2="600" y2="275" stroke="#D1CBC7" stroke-width="2" />
-            <line x1="0" y1="425" x2="600" y2="425" stroke="#D1CBC7" stroke-width="2" />
-            <line x1="150" y1="0" x2="150" y2="500" stroke="#D1CBC7" stroke-width="2" />
-            <line x1="450" y1="0" x2="450" y2="500" stroke="#D1CBC7" stroke-width="2" />
-          </svg>
-          <span class="d-cal-num d-cal-num--9">9</span>
-          <span class="d-cal-num d-cal-num--10">10</span>
-          <span class="d-cal-num d-cal-num--16">16</span>
-          <img class="d-cal-arrow d-cal-arrow--tl" src="./assets/mobile/schedule-arrow-curve.svg" alt="">
-          <img class="d-cal-arrow d-cal-arrow--curly" src="./assets/mobile/schedule-arrow-curly.svg" alt="">
-          <img class="d-cal-arrow d-cal-arrow--mid" src="./assets/mobile/schedule-arrow-small.webp" alt="">
-        </div>
-
         <div class="schedule-person js-schedule-person">
           <img
             src="./assets/page_3/Graduation%20Invitation.pptx.webp"
@@ -184,8 +175,8 @@
             >
             <figure class="map-frame js-map-frame">
               <img
-                src="./assets/page_4/campus-map.webp"
-                alt="Bản đồ Đại học Công nghệ Kỹ thuật TP.HCM (HCMUTE) — Điểm hẹn Tòa Khu D"
+                src="./assets/page_4/campus-map.webp?v=2"
+                alt="Bản đồ Đại học Công nghệ Kỹ thuật TP.HCM (HCMUTE) — Cổng Chính, Bãi gửi xe SV, Địa điểm chụp hình Khu D"
               >
             </figure>
           </div>
@@ -194,30 +185,14 @@
             <span class="washi-tape washi-tape--tl" aria-hidden="true"></span>
             <span class="washi-tape washi-tape--br" aria-hidden="true"></span>
             <article class="map-note">
-              <div class="map-note-head">
-                <h2 class="map-note-heading js-type">Hướng dẫn tới Khu D nè:</h2>
-                <svg class="map-signpost-icon js-map-signpost" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                  <rect x="29" y="10" width="6" height="46" rx="2" fill="#B67B52" />
-                  <ellipse cx="32" cy="56" rx="14" ry="3.5" fill="#D9CBB9" opacity="0.7" />
-                  <path d="M12 14H46L53 20.5L46 27H12C10.9 27 10 26.1 10 25V16C10 14.9 10.9 14 12 14Z" fill="#7AB3A8" />
-                  <path d="M19 30H52C53.1 30 54 30.9 54 32V40C54 41.1 53.1 42 52 42H19L12 36L19 30Z" fill="#C9A882" />
-                  <path d="M12 17.5H45.5L49 20.5" stroke="#EAF6F3" stroke-width="1.5" stroke-linecap="round" opacity="0.75" />
-                  <path d="M20 33.5H51" stroke="#F6EFE2" stroke-width="1.5" stroke-linecap="round" opacity="0.65" />
-                </svg>
-              </div>
-              <ul class="map-note-list">
-                <li class="map-note-item js-type">ĐH Công nghệ Kỹ thuật (HCMUTE) – số 1 đường Võ Văn Ngân, Thủ Đức</li>
-                <li class="map-note-item js-type">• Cổng Chính (Võ Văn Ngân) → đi thẳng qua Cổng bảo vệ trong → tới Khu D</li>
-                <li class="map-note-item js-type">• Cổng Lê Văn Chí → bãi xe → đi qua khu Hội trường → tới Khu D</li>
-              </ul>
               <p class="map-note-contact">
-                <span class="map-contact-text js-type">Contact: <a class="map-contact-link" href="tel:0858626963">0858 626 963</a></span>
                 <svg class="map-phone-icon js-map-phone" viewBox="0 0 48 48" fill="none" aria-hidden="true">
                   <path d="M14.6 7.5C16.2 6.6 18.2 7.1 19.3 8.6L22.2 12.8C23.1 14.1 23 15.9 21.8 17.1L19.4 19.5C18.9 20 18.8 20.8 19.1 21.4C20.4 24.1 23.9 27.6 26.6 28.9C27.2 29.2 28 29.1 28.5 28.6L30.9 26.2C32.1 25 33.9 24.9 35.2 25.8L39.4 28.7C40.9 29.8 41.4 31.8 40.5 33.4L38.7 36.6C37.4 38.9 34.8 40.2 32.1 39.7C24.2 38.3 9.7 23.8 8.3 15.9C7.8 13.2 9.1 10.6 11.4 9.3L14.6 7.5Z" fill="#C73031" stroke="#8B1E24" stroke-width="2" stroke-linejoin="round" />
                   <path d="M15.5 11.5C16.4 11 17.5 11.3 18.1 12.1L20 14.8" stroke="#F8CFCB" stroke-width="2" stroke-linecap="round" opacity="0.85" />
                 </svg>
+                <span class="map-contact-text js-type">Contact: <a class="map-contact-link" href="tel:0858626963">0858 626 963</a></span>
               </p>
-              <p class="map-note-closing js-type">! Đến là tiếp - Gọi là đón !&nbsp;♥</p>
+              <p class="map-note-closing js-type">! Đến là tiếp – Gọi là đón !&nbsp;♥</p>
             </article>
           </div>
         </div>
@@ -446,6 +421,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
-  <script src="./main.js?v=11" defer></script>
+  <script src="./main.js?v=13" defer></script>
 </body>
 </html>
